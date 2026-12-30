@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ứng dụng tự sinh đề thi C11 và luyện Quiz trắc nghiệm đầu ra môn C/C++ Programming for Engineers (CCPE130064E) – Chương 1 đến Chương 6 Pointer.">
+<meta property="og:title" content="CCPE130064E – C11 Quiz & Exam Studio">
+<meta property="og:description" content="Tự động sinh đề thi C11 không giới hạn (35 dạng bài Chương 1–6 Pointer), chấm điểm tức thì, giải thích chi tiết và xuất PDF.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231d4ed8'/%3E%3Cstop offset='1' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Consolas,monospace' font-weight='bold' font-size='28'%3E*p%3C/text%3E%3C/svg%3E">
+<title>CCPE130064E – C11 Quiz &amp; Exam Studio (Ch. 1 – Ch. 6 Pointer)</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #dde3ec;
+    --text: #182230;
+    --text-muted: #5a687a;
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --success: #15803d;
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --code-bg: #161b22;
+    --code-text: #e6edf3;
+    --code-kw: #ff7b72;
+    --code-type: #79c0ff;
+    --code-num: #a5d6ff;
+    --code-str: #a5d6ff;
+    --code-prep: #d2a8ff;
+    --code-fn: #d2a8ff;
+    --code-cmt: #8b949e;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --radius: 10px;
+  }
+
+  body.dark {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #1c222b;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --primary: #58a6ff;
+    --primary-hover: #79c0ff;
+    --primary-soft: #13233a;
+    --primary-border: #1f4b82;
+    --success: #3fb950;
+    --success-bg: #0f2618;
+    --success-border: #238636;
+    --danger: #f85149;
+    --danger-bg: #2b1315;
+    --danger-border: #8e2725;
+    --warn: #d29922;
+    --warn-bg: #281e0c;
+    --warn-border: #7a5713;
+    --code-bg: #0b0f14;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* Top Navigation Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1d4ed8, #0f766e);
+    color: #fff;
+    font-family: "Consolas", monospace;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.5px;
+  }
+
+  .brand-text h1 {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .brand-text span {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+
+  .btn:hover { background: var(--surface-2); border-color: var(--text-muted); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+  body.dark .btn-primary { color: #0d1117; }
+  .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+  .btn-success {
+    background: var(--success);
+    border-color: var(--success);
+    color: #ffffff;
+  }
+  body.dark .btn-success { color: #0d1117; }
+  .btn-success:hover { filter: brightness(1.08); }
+
+  .btn-warn {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn);
+  }
+
+  .btn-danger {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger);
+  }
+
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-lg { padding: 10px 18px; font-size: 14px; }
+
+  /* Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 22px 18px 40px;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Cards & Grid */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f4c81 60%, #0f766e 100%);
+    color: #ffffff;
+    border: none;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero h2 { font-size: 21px; margin-bottom: 5px; }
+  .hero p { font-size: 13.5px; opacity: 0.92; max-width: 640px; }
+
+  .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero .btn-hero {
+    background: #ffffff;
+    color: #1e3a8a;
+    border-color: #ffffff;
+    font-weight: 700;
+  }
+  .hero .btn-hero:hover { background: #eff6ff; }
+  .hero .btn-hero-ghost {
+    background: rgba(255,255,255,0.14);
+    color: #ffffff;
+    border-color: rgba(255,255,255,0.35);
+  }
+  .hero .btn-hero-ghost:hover { background: rgba(255,255,255,0.24); }
+
+  .lobby-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .lobby-grid { grid-template-columns: 1fr; }
+  }
+
+  .section-h {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sub-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin: 12px 0 7px;
+    display: block;
+  }
+
+  /* Chapter checkboxes */
+  .ch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  @media (max-width: 560px) {
+    .ch-grid { grid-template-columns: 1fr; }
+  }
+
+  .ch-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--surface-2);
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .ch-toggle:hover { border-color: var(--primary); }
+  .ch-toggle.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+  }
+
+  .ch-toggle input { margin-top: 3px; accent-color: var(--primary); }
+  .ch-toggle strong { display: block; font-size: 13px; }
+  .ch-toggle small { font-size: 11.5px; color: var(--text-muted); display: block; }
+
+  /* Pill Selector */
+  .pill-row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .pill-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  body.dark .pill-btn.active { color: #0d1117; }
+
+  /* Preset list */
+  .preset-list { display: flex; flex-direction: column; gap: 9px; }
+
+  .preset-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .preset-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .preset-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .pdf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+  }
+  .pdf-link:hover { filter: brightness(0.95); }
+
+  .site-footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 26px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .site-footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  .site-footer a:hover { text-decoration: underline; }
+
+  .preset-item h4 { font-size: 13.5px; margin-bottom: 2px; }
+  .preset-item p { font-size: 11.5px; color: var(--text-muted); }
+
+  /* Stats Card */
+  .stat-bars { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+  .stat-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .stat-row .lbl { width: 70px; font-weight: 600; color: var(--text-muted); }
+  .stat-track {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .stat-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+  .stat-pct { width: 58px; text-align: right; font-family: "Consolas", monospace; font-size: 11.5px; color: var(--text-muted); }
+
+  /* Quiz Workspace */
+  .quiz-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .quiz-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .timer-pill {
+    font-family: "Consolas", monospace;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    color: var(--primary);
+  }
+
+  .timer-pill.urgent {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger);
+  }
+
+  .quiz-layout {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 16px;
+    align-items: start;
+  }
+
+  @media (max-width: 860px) {
+    .quiz-layout { grid-template-columns: 1fr; }
+  }
+
+  .q-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .q-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .q-num-badge {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  body.dark .q-num-badge { color: #0d1117; }
+
+  .q-ch-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .q-title { font-size: 16px; font-weight: 700; }
+
+  /* Code block */
+  .code-wrap {
+    position: relative;
+    background: var(--code-bg);
+    border-radius: 9px;
+    padding: 15px 17px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    border: 1px solid #2b3440;
+  }
+
+  .code-wrap pre {
+    font-family: "Consolas", "Cascadia Code", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--code-text);
+    white-space: pre;
+    tab-size: 4;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    background: rgba(255,255,255,0.1);
+    color: #cbd5e1;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.2); color: #fff; }
+
+  .tok-prep { color: var(--code-prep); }
+  .tok-kw { color: var(--code-kw); font-weight: 600; }
+  .tok-type { color: var(--code-type); }
+  .tok-str { color: #a5d6ff; }
+  .tok-num { color: #79c0ff; }
+  .tok-fn { color: #d2a8ff; }
+
+  /* Answer Input Area */
+  .answer-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 14px;
+    margin-bottom: 14px;
+  }
+
+  .answer-box label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 7px;
+  }
+
+  .answer-box label span { font-weight: 400; color: var(--text-muted); font-size: 11.5px; }
+
+  .answer-input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .answer-input {
+    flex: 1;
+    font-family: "Consolas", monospace;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+  }
+
+  .answer-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+  }
+
+  .answer-input.is-correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+  }
+
+  .answer-input.is-wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .feedback-box.ok {
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+  }
+
+  .feedback-box.err {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-border);
+  }
+
+  .feedback-head {
+    font-weight: 700;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .feedback-box.ok .feedback-head { color: var(--success); }
+  .feedback-box.err .feedback-head { color: var(--danger); }
+
+  .feedback-box code {
+    font-family: "Consolas", monospace;
+    font-size: 12.8px;
+    background: rgba(127,127,127,0.14);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .q-nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Sidebar Palette */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .p-cell {
+    height: 36px;
+    border-radius: 7px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    font-family: "Consolas", monospace;
+  }
+
+  .p-cell:hover { border-color: var(--primary); }
+  .p-cell.current {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-soft);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .p-cell.answered {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  body.dark .p-cell.answered { color: #0d1117; }
+  .p-cell.answered.current { box-shadow: 0 0 0 2.5px var(--text); }
+
+  .p-cell.graded-ok {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+  .p-cell.graded-err {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+  }
+
+  .p-cell.flagged::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f59e0b;
+  }
+
+  .legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* Results Screen */
+  .result-banner {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 680px) {
+    .result-banner { grid-template-columns: 1fr; text-align: center; }
+  }
+
+  .score-circle {
+    width: 165px;
+    height: 165px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 8px solid var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .score-big { font-size: 36px; font-weight: 800; color: var(--primary); line-height: 1; }
+  .score-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; font-weight: 600; }
+
+  .review-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .rev-card {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 15px;
+    background: var(--surface);
+  }
+
+  .rev-card.ok { border-left-color: var(--success); }
+  .rev-card.err { border-left-color: var(--danger); }
+
+  .rev-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .rev-code {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-family: "Consolas", monospace;
+    font-size: 12.5px;
+    line-height: 1.45;
+    overflow-x: auto;
+    margin-bottom: 9px;
+    white-space: pre;
+  }
+
+  .rev-compare {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    margin-bottom: 7px;
+  }
+
+  .rev-compare code {
+    font-family: "Consolas", monospace;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .ans-user-ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+  .ans-user-err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+  .ans-true { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+
+  .rev-exp {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .rev-exp code {
+    font-family: "Consolas", monospace;
+    color: var(--text);
+    background: var(--surface-2);
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  /* ==================== PRINT / EXPORT EXAM PDF VIEW ==================== */
+  #printSheet { display: none; }
+
+  @media print {
+    body { background: #fff !important; color: #000 !important; }
+    .topbar, .container { display: none !important; }
+    #printSheet {
+      display: block !important;
+      font-family: "Times New Roman", Times, serif;
+      color: #000;
+    }
+
+    @page { size: A4 portrait; margin: 12mm 14mm; }
+
+    .p-header-box {
+      border: 1pt solid #222;
+      display: grid;
+      grid-template-columns: 44% 56%;
+      margin-bottom: 4mm;
+    }
+    .p-h-left { border-right: 1pt solid #222; }
+    .p-univ {
+      text-align: center; font-weight: 700; font-size: 9.5pt; line-height: 1.3;
+      padding: 3mm; border-bottom: 1pt solid #222;
+    }
+    .p-stu { padding: 2.5mm 3mm; font-size: 9.5pt; line-height: 1.6; }
+    .p-h-right { padding: 2.5mm 3.5mm; font-size: 9.5pt; line-height: 1.38; }
+    .p-title { text-align: center; font-weight: 700; font-size: 10pt; margin-bottom: 1.5mm; }
+    .p-instr { font-size: 9.5pt; margin-bottom: 4.5mm; text-align: justify; }
+
+    .p-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 9mm;
+      row-gap: 5.5mm;
+    }
+    .p-q {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .p-q-title { font-weight: 700; font-size: 10pt; margin-bottom: 1mm; }
+    .p-q pre {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 8.6pt;
+      line-height: 1.26;
+      white-space: pre;
+      margin-bottom: 2.5mm;
+    }
+    .p-out {
+      font-weight: 700; font-size: 9.5pt;
+      display: flex; align-items: baseline; gap: 4px;
+    }
+    .p-out span.dots {
+      flex: 1; border-bottom: 1pt dotted #333; height: 1em; transform: translateY(-2px);
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" onclick="goHome()">
+    <div class="brand-logo">*p</div>
+    <div class="brand-text">
+      <h1>C/C++ Quiz &amp; Exam Studio</h1>
+      <span>CCPE130064E • Tự động sinh đề Chương 1 – Chương 6 (Pointer)</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button class="btn btn-sm hidden" id="btnPrintTop" onclick="printCurrentExam()">In / Xuất PDF</button>
+    <button class="btn btn-sm" id="btnHomeTop" onclick="goHome()">Trang chủ</button>
+    <button class="btn btn-sm" id="btnTheme" onclick="toggleTheme()">Chế độ tối</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==================== VIEW 1: LOBBY ==================== -->
+  <section id="viewLobby">
+    <div class="card hero">
+      <div>
+        <h2>Tự sinh đề thi C11 &amp; Luyện Quiz không giới hạn</h2>
+        <p>Hệ thống gồm <strong>35 dạng bài sinh số ngẫu nhiên</strong> bao phủ Chương 1 → Chương 6 (Pointer &amp; cấp phát động) kèm <strong>3 đề chuẩn sẵn có</strong>. Mỗi lần bấm tạo đề sẽ sinh số liệu &amp; đáp án mới hoàn toàn.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-lg btn-hero" onclick="startQuickMidterm()">Thi thử 20 câu (75p)</button>
+        <button class="btn btn-lg btn-hero-ghost" onclick="startPointerDrill()">Luyện nhanh 10 câu Pointer</button>
+      </div>
+    </div>
+
+    <div class="lobby-grid">
+      <!-- Custom Exam Builder -->
+      <div class="card">
+        <div class="section-h">
+          <span>Tùy chỉnh tự sinh đề Quiz</span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm" onclick="selectAllChapters(true)">Chọn tất cả</button>
+            <button class="btn btn-sm" onclick="selectAllChapters(false)">Bỏ chọn</button>
+          </div>
+        </div>
+
+        <span class="sub-label">1. Chọn các chương muốn ôn tập:</span>
+        <div class="ch-grid" id="chapterGrid"></div>
+
+        <span class="sub-label">2. Số lượng câu hỏi:</span>
+        <div class="pill-row" id="countPills">
+          <button class="pill-btn" data-val="5">5 câu</button>
+          <button class="pill-btn active" data-val="10">10 câu</button>
+          <button class="pill-btn" data-val="15">15 câu</button>
+          <button class="pill-btn" data-val="20">20 câu (Chuẩn Midterm)</button>
+        </div>
+
+        <span class="sub-label">3. Chế độ làm bài:</span>
+        <div class="pill-row" id="modePills">
+          <button class="pill-btn active" data-val="practice">Học nhanh (Chấm &amp; giải thích từng câu)</button>
+          <button class="pill-btn" data-val="exam">Thi thử (Nộp bài mới chấm)</button>
+        </div>
+
+        <span class="sub-label">4. Thời gian làm bài:</span>
+        <div class="pill-row" id="timePills">
+          <button class="pill-btn active" data-val="0">Không giới hạn</button>
+          <button class="pill-btn" data-val="20">20 phút</button>
+          <button class="pill-btn" data-val="45">45 phút</button>
+          <button class="pill-btn" data-val="75">75 phút</button>
+        </div>
+
+        <div style="margin-top: 18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-lg" style="flex:1;" onclick="startCustomQuiz()">Tạo đề mới &amp; Bắt đầu làm Quiz</button>
+        </div>
+      </div>
+
+      <!-- Right Column: Built-in Exams + Progress -->
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card">
+          <div class="section-h"><span>Bộ đề chuẩn (Quiz &amp; tải PDF)</span></div>
+          <div class="preset-list">
+            <div class="preset-item">
+              <div class="preset-top">
+                <div>
+                  <h4>Đề thi thật HK1 2025–2026</h4>
+                  <p>20 câu gốc từ đề CCPE130064E</p>
+                </div>
+                <button class="btn btn-sm btn-primary" onclick="startFixedExam('real2025')">Làm Quiz</button>
+              </div>
+              <div class="preset-links">
+                <a class="pdf-link" href="pdfs/Midterm_CCPE130064E_2025-2026.pdf" target="_blank">📄 Đề PDF</a>
+                <a class="pdf-link" href="pdfs/Midterm_CCPE130064E_2025-2026_Answers.pdf" target="_blank">✅ Đáp án PDF</a>
+              </div>
+            </div>
+            <div class="preset-item">
+              <div class="preset-top">
+                <div>
+                  <h4>Đề ôn giữa kỳ – Set 01</h4>
+                  <p>20 câu tổng hợp Chương 1 → Chương 6</p>
+                </div>
+                <button class="btn btn-sm btn-primary" onclick="startFixedExam('set01')">Làm Quiz</button>
+              </div>
+              <div class="preset-links">
+                <a class="pdf-link" href="pdfs/Practice_Midterm_01_CCPE130064E.pdf" target="_blank">📄 Đề PDF</a>
+                <a class="pdf-link" href="pdfs/Practice_Midterm_01_CCPE130064E_Answers.pdf" target="_blank">✅ Đáp án PDF</a>
+              </div>
+            </div>
+            <div class="preset-item">
+              <div class="preset-top">
+                <div>
+                  <h4>Đề ôn giữa kỳ – Set 02</h4>
+                  <p>20 câu nâng cao Chương 1 → Chương 6</p>
+                </div>
+                <button class="btn btn-sm btn-primary" onclick="startFixedExam('set02')">Làm Quiz</button>
+              </div>
+              <div class="preset-links">
+                <a class="pdf-link" href="pdfs/Practice_Midterm_02_CCPE130064E.pdf" target="_blank">📄 Đề PDF</a>
+                <a class="pdf-link" href="pdfs/Practice_Midterm_02_CCPE130064E_Answers.pdf" target="_blank">✅ Đáp án PDF</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-h">
+            <span>Thống kê luyện tập của bạn</span>
+            <button class="btn btn-sm" onclick="resetStats()">Xóa lịch sử</button>
+          </div>
+          <div id="statsSummary" style="font-size:13px; color:var(--text-muted);">Chưa có bài làm nào. Hãy bắt đầu một đề Quiz!</div>
+          <div class="stat-bars" id="statsBars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: QUIZ WORKSPACE ==================== -->
+  <section id="viewQuiz" class="hidden">
+    <div class="quiz-header-bar">
+      <div class="quiz-meta-left">
+        <strong id="quizTitle" style="font-size:16px;">Đề luyện tập</strong>
+        <span id="quizModeBadge" class="q-ch-tag">Chế độ học nhanh</span>
+        <span id="quizProgressText" class="q-ch-tag">0 / 10 đã trả lời</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span id="timerDisplay" class="timer-pill hidden">75:00</span>
+        <button class="btn btn-sm" onclick="regenerateSameConfig()">Đổi đề mới</button>
+        <button class="btn btn-success btn-sm" id="btnSubmitExam" onclick="finishQuiz()">Nộp bài &amp; Chấm điểm</button>
+      </div>
+    </div>
+
+    <div class="quiz-layout">
+      <!-- Question Panel -->
+      <div class="card">
+        <div class="q-topbar">
+          <div class="q-title-wrap">
+            <span class="q-num-badge" id="qNumBadge">Câu 1</span>
+            <span class="q-ch-tag" id="qChBadge">Chương 1</span>
+            <span class="q-title" id="qTitleText">Title</span>
+          </div>
+          <button class="btn btn-sm" id="btnFlag" onclick="toggleFlag()">Đánh dấu xem lại</button>
+        </div>
+
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCurrentCode()" id="btnCopyCode">Copy code</button>
+          <pre id="qCodeDisplay"></pre>
+        </div>
+
+        <div class="answer-box">
+          <label for="answerInput">
+            Nhập Output chính xác của chương trình:
+            <span>Giữ đúng dấu cách &amp; dấu câu giữa các số (tự bỏ khoảng trắng cuối)</span>
+          </label>
+          <div class="answer-input-row">
+            <input type="text" id="answerInput" class="answer-input" placeholder="Ví dụ: 18 hoặc 27 6" autocomplete="off" spellcheck="false">
+            <button class="btn btn-primary" id="btnCheckOne" onclick="checkCurrentQuestion()">Kiểm tra</button>
+          </div>
+        </div>
+
+        <div id="feedbackBox" class="feedback-box hidden"></div>
+
+        <div class="q-nav-footer">
+          <button class="btn" id="btnPrev" onclick="goQuestion(state.idx - 1)">← Câu trước</button>
+          <span style="font-size:12px; color:var(--text-muted);" id="shortcutHint">Mẹo: Nhấn Enter để kiểm tra / chuyển câu</span>
+          <button class="btn btn-primary" id="btnNext" onclick="goQuestion(state.idx + 1)">Câu tiếp →</button>
+        </div>
+      </div>
+
+      <!-- Navigator Sidebar -->
+      <div class="card">
+        <div class="section-h" style="font-size:14px;">Danh sách câu hỏi</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--primary);"></i> Đã nhập</span>
+          <span><i class="dot" style="background:#f59e0b; border-radius:50%;"></i> Đánh dấu</span>
+          <span><i class="dot" style="background:var(--success);"></i> Đúng</span>
+          <span><i class="dot" style="background:var(--danger);"></i> Sai</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+          <button class="btn btn-sm" onclick="printCurrentExam()">In đề này / Xuất PDF</button>
+          <button class="btn btn-sm btn-danger" onclick="if(confirm('Thoát bài làm hiện tại?')) goHome()">Thoát về trang chủ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: RESULTS ==================== -->
+  <section id="viewResults" class="hidden">
+    <div class="card result-banner">
+      <div class="score-circle" id="scoreCircle">
+        <div class="score-big" id="resScoreBig">0/0</div>
+        <div class="score-sub" id="resGradeSub">0.0 / 10 điểm</div>
+      </div>
+      <div>
+        <h2 id="resHeading" style="margin-bottom:6px;">Kết quả bài làm</h2>
+        <p id="resSubtext" style="font-size:13.5px; color:var(--text-muted); margin-bottom:12px;"></p>
+        <div class="stat-bars" id="resChapterBars" style="margin-bottom:14px;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-warn" id="btnRetryWrong" onclick="retryWrongOnly()">Làm lại các câu sai</button>
+          <button class="btn btn-primary" onclick="regenerateSameConfig()">Sinh đề mới cùng cấu hình</button>
+          <button class="btn" onclick="printCurrentExam()">In đề này / Xuất PDF</button>
+          <button class="btn" onclick="goHome()">Về trang chủ</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-h">
+      <span>Chi tiết từng câu &amp; Giải thích</span>
+      <div class="pill-row">
+        <button class="pill-btn active" id="filterAll" onclick="setReviewFilter('all')">Tất cả</button>
+        <button class="pill-btn" id="filterWrong" onclick="setReviewFilter('wrong')">Chỉ câu sai</button>
+      </div>
+    </div>
+    <div class="review-list" id="reviewList"></div>
+  </section>
+
+  <footer class="site-footer">
+    CCPE130064E – C/C++ Programming for Engineers (HCMUTE) &bull;
+    <a href="https://github.com/Minh-1224/c-pointer-quiz" target="_blank">GitHub Repository</a>
+  </footer>
+</main>
+
+<!-- Printable Exam Sheet (populated dynamically when printing) -->
+<div id="printSheet"></div>
+
+<script>
+/* ============================================================================
+   UTILITIES & RANDOM HELPERS
+============================================================================ */
+const rng = {
+  int(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; },
+  pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; },
+  shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  },
+  distinct(count, min, max) {
+    const set = new Set();
+    while (set.size < count) set.add(this.int(min, max));
+    return Array.from(set);
+  }
+};
+
+function cDiv(a, b) { return Math.trunc(a / b); }
+function cMod(a, b) { return a - Math.trunc(a / b) * b; }
+
+const CHAPTERS = [
+  { id: 1, name: "Chương 1", desc: "Toán tử, chia nguyên/dư, ASCII, biểu thức" },
+  { id: 2, name: "Chương 2", desc: "if/else, ?:, ++/--, gán rút gọn, while" },
+  { id: 3, name: "Chương 3", desc: "for, do-while, switch, break/continue, logic" },
+  { id: 4, name: "Chương 4", desc: "Hàm, phạm vi, biến static, đệ quy" },
+  { id: 5, name: "Chương 5", desc: "Mảng 1D, truyền mảng, mảng 2D" },
+  { id: 6, name: "Chương 6 (Pointer)", desc: "Con trỏ, aliasing, con trỏ hàm/mảng, malloc/calloc" }
+];
+
+/* ============================================================================
+   35 PARAMETRIC C11 GENERATORS (GUARANTEED UB-FREE, 100% C11 EXACT)
+============================================================================ */
+const GENERATORS = [
+  /* ---------- CHAPTER 1 (5 generators) ---------- */
+  {
+    id: "ch1_div_mod", chapter: 1, title: "Integer division and negative remainder",
+    gen() {
+      const b = rng.int(3, 7);
+      const a = rng.int(b * 2 + 1, b * 5 - 1);
+      const k = rng.int(2, 4);
+      const c = -a;
+      const x = cDiv(a, b) * k + cMod(a, b);
+      const y = cDiv(c, b);
+      const z = cMod(c, b);
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a = ${a}, b = ${b}, c = ${c};\n    int x = a / b * ${k} + a % b;\n    int y = c / b;\n    int z = c % b;\n    printf("%d %d %d", x, y, z);\n    return 0;\n}`,
+        answer: `${x} ${y} ${z}`,
+        explain: `<code>a / b = ${cDiv(a,b)}</code>, <code>a % b = ${cMod(a,b)}</code> nên <code>x = ${cDiv(a,b)} * ${k} + ${cMod(a,b)} = ${x}</code>. Trong C11, chia nguyên số âm cắt về phía 0 nên <code>${c} / ${b} = ${y}</code> và số dư giữ dấu số bị chia nên <code>${c} % ${b} = ${z}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch1_char_arith", chapter: 1, title: "ASCII character arithmetic",
+    gen() {
+      const offset = rng.int(1, 5);
+      const shift = rng.int(2, 6);
+      const chCode = 65 + offset;
+      const ch = String.fromCharCode(chCode);
+      const outCh = String.fromCharCode(chCode + shift);
+      const m = rng.int(3, 6), n = rng.int(4, 7), p = rng.int(3, 5);
+      const x = offset + cDiv(m * n, p);
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    char ch = '${ch}';\n    int x = ch - 'A' + ${m} * ${n} / ${p};\n    printf("%c %d", ch + ${shift}, x);\n    return 0;\n}`,
+        answer: `${outCh} ${x}`,
+        explain: `<code>'${ch}' + ${shift} = '${outCh}'</code> trong bảng mã ASCII. Hiệu <code>'${ch}' - 'A' = ${offset}</code>, và <code>${m} * ${n} / ${p} = ${m*n} / ${p} = ${cDiv(m*n, p)}</code>, nên <code>x = ${offset} + ${cDiv(m*n, p)} = ${x}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch1_precedence", chapter: 1, title: "Arithmetic operator precedence",
+    gen() {
+      const a = rng.int(2, 8), b = rng.int(2, 6), c = rng.int(2, 5);
+      const d = rng.int(15, 35), e = rng.int(3, 6), f = rng.int(2, 4);
+      const res = a + b * c - cMod(cDiv(d, e), f);
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int r = ${a} + ${b} * ${c} - ${d} / ${e} % ${f};\n    printf("%d", r);\n    return 0;\n}`,
+        answer: `${res}`,
+        explain: `Các phép <code>*</code>, <code>/</code>, <code>%</code> ưu tiên hơn <code>+</code>, <code>-</code> và kết hợp từ trái sang phải: <code>${b} * ${c} = ${b*c}</code>; <code>${d} / ${e} = ${cDiv(d,e)}</code>; <code>${cDiv(d,e)} % ${f} = ${cMod(cDiv(d,e), f)}</code>. Kết quả: <code>${a} + ${b*c} - ${cMod(cDiv(d,e), f)} = ${res}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch1_octal_literal", chapter: 1, title: "Octal integer literals",
+    gen() {
+      const octPairs = [[10, "012"], [11, "013"], [12, "014"], [13, "015"], [14, "016"], [15, "017"]];
+      const [aVal, aLit] = rng.pick(octPairs);
+      const bVal = rng.int(3, 7);
+      const bLit = "0" + bVal;
+      const s = aVal + bVal * 2;
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a = ${aLit}, b = ${bLit};\n    int s = a + b * 2;\n    printf("%d %d", a, s);\n    return 0;\n}`,
+        answer: `${aVal} ${s}`,
+        explain: `Trong C, số nguyên bắt đầu bằng chữ số <code>0</code> là hệ bát phân (cơ số 8): <code>${aLit}</code> = <code>1×8 + ${aVal - 8} = ${aVal}</code>, <code>${bLit} = ${bVal}</code>. Suy ra <code>s = ${aVal} + ${bVal} * 2 = ${s}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch1_relational", chapter: 1, title: "Relational expressions as integers",
+    gen() {
+      const a = rng.int(3, 12), b = rng.int(3, 12), c = rng.pick([a, b, rng.int(3, 12)]);
+      const t1 = a > b ? 1 : 0;
+      const t2 = b === c ? 1 : 0;
+      const t3 = a !== c ? 1 : 0;
+      const r = t1 + t2 * 2 + t3 * 4;
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a = ${a}, b = ${b}, c = ${c};\n    int r = (a > b) + (b == c) * 2 + (a != c) * 4;\n    printf("%d", r);\n    return 0;\n}`,
+        answer: `${r}`,
+        explain: `Phép so sánh trong C trả về <code>1</code> (đúng) hoặc <code>0</code> (sai): <code>(${a} &gt; ${b}) = ${t1}</code>, <code>(${b} == ${c}) = ${t2}</code>, <code>(${a} != ${c}) = ${t3}</code>. Vậy <code>r = ${t1} + ${t2}*2 + ${t3}*4 = ${r}</code>.`
+      };
+    }
+  },
+
+  /* ---------- CHAPTER 2 (5 generators) ---------- */
+  {
+    id: "ch2_inc_dec", chapter: 2, title: "Postfix vs prefix increment",
+    gen() {
+      const init = rng.int(3, 7), k = rng.int(2, 3);
+      let a = init, b = init;
+      const x = a++ * k;
+      const y = ++b * k;
+      a += b--;
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a = ${init}, b = ${init};\n    int x = a++ * ${k};\n    int y = ++b * ${k};\n    a += b--;\n    printf("%d %d %d %d", x, y, a, b);\n    return 0;\n}`,
+        answer: `${x} ${y} ${a} ${b}`,
+        explain: `<code>x = a++ * ${k}</code> lấy <code>a = ${init}</code> &rarr; <code>x = ${x}</code> rồi <code>a = ${init+1}</code>. <code>y = ++b * ${k}</code> tăng <code>b</code> lên <code>${init+1}</code> trước &rarr; <code>y = ${y}</code>. Tiếp theo <code>a += b--</code> cộng <code>${init+1}</code> vào <code>a</code> (&rarr; <code>${a}</code>) rồi giảm <code>b</code> còn <code>${b}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch2_compound", chapter: 2, title: "Compound assignment chain",
+    gen() {
+      const a0 = rng.int(7, 16), b0 = rng.int(3, 6), m = rng.int(4, 7), d = rng.int(2, 4);
+      let a = a0, b = b0;
+      a += b * 2;
+      const a1 = a;
+      b *= cMod(a, m);
+      const b1 = b;
+      a = cDiv(a, d);
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a = ${a0}, b = ${b0};\n    a += b * 2;\n    b *= a % ${m};\n    a /= ${d};\n    printf("%d %d", a, b);\n    return 0;\n}`,
+        answer: `${a} ${b}`,
+        explain: `Ban đầu <code>a = ${a0}, b = ${b0}</code>. Lần lượt: <code>a = ${a0} + ${b0}*2 = ${a1}</code>; <code>b = ${b0} * (${a1} % ${m}) = ${b0} * ${cMod(a1,m)} = ${b1}</code>; <code>a = ${a1} / ${d} = ${a}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch2_nested_ternary", chapter: 2, title: "Nested if-else and ternary",
+    gen() {
+      const x = rng.int(8, 22), y = rng.int(2, 8);
+      const div = rng.pick([2, 3]);
+      let r = 0;
+      if (x % div === 0) {
+        if (y > 5) r = 10;
+        else r = (x > 12) ? 20 : 30;
+      } else {
+        r = 40;
+      }
+      const delta = (y * 3 > x) ? 5 : -5;
+      const rBefore = r;
+      r += delta;
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int x = ${x}, y = ${y}, r = 0;\n    if (x % ${div} == 0) {\n        if (y > 5) r = 10;\n        else r = (x > 12) ? 20 : 30;\n    } else {\n        r = 40;\n    }\n    r += (y * 3 > x) ? 5 : -5;\n    printf("%d", r);\n    return 0;\n}`,
+        answer: `${r}`,
+        explain: `Kiểm tra <code>${x} % ${div} == 0</code> (${x % div === 0 ? "đúng" : "sai"}) &rarr; sau khối <code>if/else</code> được <code>r = ${rBefore}</code>. Tiếp theo <code>y * 3 &gt; x</code> (<code>${y*3} &gt; ${x}</code> là ${y*3 > x ? "đúng" : "sai"}) nên cộng <code>${delta}</code> &rarr; <code>${r}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch2_while_digits", chapter: 2, title: "Reversing digits with while",
+    gen() {
+      const d1 = rng.int(1, 9), d2 = rng.int(0, 9), d3 = rng.int(0, 9), d4 = rng.int(1, 9);
+      const n0 = d1 * 1000 + d2 * 100 + d3 * 10 + d4;
+      let n = n0, rev = 0, sum = 0;
+      while (n > 0) {
+        const d = n % 10;
+        rev = rev * 10 + d;
+        sum += d;
+        n = Math.trunc(n / 10);
+      }
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int n = ${n0}, rev = 0, sum = 0;\n    while (n > 0) {\n        int d = n % 10;\n        rev = rev * 10 + d;\n        sum += d;\n        n /= 10;\n    }\n    printf("%d %d", rev, sum);\n    return 0;\n}`,
+        answer: `${rev} ${sum}`,
+        explain: `Vòng <code>while</code> tách từng chữ số của <code>${n0}</code> từ phải sang trái (<code>${d4}, ${d3}, ${d2}, ${d1}</code>) tạo thành số đảo ngược <code>rev = ${rev}</code> và tổng chữ số <code>sum = ${d4}+${d3}+${d2}+${d1} = ${sum}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch2_loop_term", chapter: 2, title: "Loop termination and parity",
+    gen() {
+      const target = rng.int(3, 8);
+      const a0 = target + rng.int(5, 14);
+      const b0 = rng.int(2, 7);
+      const oddAdd = rng.int(1, 4), evenAdd = rng.int(2, 6);
+      const bFinal = b0 + (target % 2 === 1 ? oddAdd : evenAdd);
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a = ${a0}, b = 0${b0};\n    for (; a != ${target}; )\n        a--;\n    if (a % 2 == 1)\n        b += ${oddAdd};\n    else\n        b += ${evenAdd};\n    printf("%d", b);\n    return 0;\n}`,
+        answer: `${bFinal}`,
+        explain: `Vòng lặp giảm <code>a</code> từ <code>${a0}</code> cho đến khi <code>a == ${target}</code> thì dừng. Vì <code>${target}</code> là số ${target % 2 === 1 ? "lẻ" : "chẵn"} nên <code>b = ${b0} + ${target % 2 === 1 ? oddAdd : evenAdd} = ${bFinal}</code>.`
+      };
+    }
+  },
+
+  /* ---------- CHAPTER 3 (5 generators) ---------- */
+  {
+    id: "ch3_switch_fall", chapter: 3, title: "Switch with fall-through",
+    gen() {
+      const s0 = rng.int(1, 4), add1 = rng.int(1, 4), mul2 = rng.int(2, 3), defAdd = rng.int(3, 7);
+      let s = s0;
+      const steps = [];
+      for (let i = 1; i <= 3; i++) {
+        if (i === 1) { s += add1; s *= mul2; steps.push(`i=1: +${add1} rồi trôi xuống *${mul2} → ${s}`); }
+        else if (i === 2) { s *= mul2; steps.push(`i=2: *${mul2} → ${s}`); }
+        else { s += defAdd; steps.push(`i=3: default +${defAdd} → ${s}`); }
+      }
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int s = ${s0};\n    for (int i = 1; i <= 3; ++i) {\n        switch (i) {\n            case 1: s += ${add1};\n            case 2: s *= ${mul2}; break;\n            default: s += ${defAdd};\n        }\n    }\n    printf("%d", s);\n    return 0;\n}`,
+        answer: `${s}`,
+        explain: `<code>case 1</code> không có <code>break</code> nên trôi xuống <code>case 2</code>. Quá trình: ${steps.join("; ")}.`
+      };
+    }
+  },
+  {
+    id: "ch3_short_circuit", chapter: 3, title: "Short-circuit logical operators",
+    gen() {
+      const a = rng.pick([0, 1]), b0 = rng.int(2, 6), c0 = rng.int(3, 8);
+      const cmpB = rng.pick([b0, b0 + 1]);
+      let b = b0, c = c0;
+      const r1 = (a !== 0 && (++b > 0)) ? 1 : 0;
+      const r2 = (b === cmpB || (++c > 0)) ? 1 : 0;
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a = ${a}, b = ${b0}, c = ${c0};\n    int r1 = (a != 0) && (++b > 0);\n    int r2 = (b == ${cmpB}) || (++c > 0);\n    printf("%d %d %d %d", r1, r2, b, c);\n    return 0;\n}`,
+        answer: `${r1} ${r2} ${b} ${c}`,
+        explain: `Vế trái của <code>&amp;&amp;</code> là <code>${a} != 0</code> (${a !== 0 ? "đúng &rarr; chạy <code>++b</code>" : "sai &rarr; bỏ qua <code>++b</code>"}) nên <code>r1 = ${r1}, b = ${b}</code>. Vế trái của <code>||</code> là <code>${b} == ${cmpB}</code> (${b === cmpB ? "đúng &rarr; bỏ qua <code>++c</code>" : "sai &rarr; chạy <code>++c</code>"}) nên <code>r2 = ${r2}, c = ${c}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch3_break_continue", chapter: 3, title: "Break and continue in for loop",
+    gen() {
+      const skip = rng.pick([2, 3]), stop = rng.int(7, 10);
+      let sum = 0; const added = [];
+      for (let i = 1; i <= 12; i++) {
+        if (i % skip === 0) continue;
+        if (i === stop) break;
+        sum += i; added.push(i);
+      }
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int sum = 0;\n    for (int i = 1; i <= 12; ++i) {\n        if (i % ${skip} == 0) continue;\n        if (i == ${stop}) break;\n        sum += i;\n    }\n    printf("%d", sum);\n    return 0;\n}`,
+        answer: `${sum}`,
+        explain: `Duyệt <code>i = 1..12</code>: bỏ qua các bội của <code>${skip}</code> trước, sau đó kiểm tra <code>i == ${stop}</code> để <code>break</code>${stop % skip === 0 ? ` (chú ý <code>${stop}</code> chia hết cho <code>${skip}</code> nên bị <code>continue</code> bỏ qua, không chạm <code>break</code>!)` : ""}. Các số được cộng: <code>${added.join(" + ")} = ${sum}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch3_do_while", chapter: 3, title: "Do-while loop execution",
+    gen() {
+      const x0 = rng.int(1, 3), factor = rng.pick([2, 3]), lim = rng.int(15, 35);
+      let x = x0, cnt = 0;
+      const trace = [];
+      do { x *= factor; cnt++; trace.push(`x=${x}`); } while (x < lim);
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int x = ${x0}, cnt = 0;\n    do {\n        x *= ${factor};\n        cnt++;\n    } while (x < ${lim});\n    printf("%d %d", x, cnt);\n    return 0;\n}`,
+        answer: `${x} ${cnt}`,
+        explain: `Vòng <code>do-while</code> chạy qua các giá trị: ${trace.join(" → ")} (${cnt} lần) rồi dừng khi <code>x &gt;= ${lim}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch3_nested_pairs", chapter: 3, title: "Nested loop pair counting",
+    gen() {
+      const n = rng.int(4, 5);
+      const parity = rng.pick([0, 1]);
+      let cnt = 0;
+      for (let i = 1; i <= n; i++)
+        for (let j = i + 1; j <= n; j++)
+          if ((i + j) % 2 === parity) cnt++;
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int cnt = 0;\n    for (int i = 1; i <= ${n}; ++i)\n        for (int j = i + 1; j <= ${n}; ++j)\n            if ((i + j) % 2 == ${parity})\n                cnt++;\n    printf("%d", cnt);\n    return 0;\n}`,
+        answer: `${cnt}`,
+        explain: `Xét tất cả cặp <code>(i, j)</code> với <code>1 &lt;= i &lt; j &lt;= ${n}</code> (tổng cộng <code>${n*(n-1)/2}</code> cặp). Đếm các cặp có tổng <code>i + j</code> là số ${parity === 1 ? "lẻ" : "chẵn"} &rarr; có <code>${cnt}</code> cặp.`
+      };
+    }
+  },
+
+  /* ---------- CHAPTER 4 (5 generators) ---------- */
+  {
+    id: "ch4_static_acc", chapter: 4, title: "Static local variable persistence",
+    gen() {
+      const init = rng.int(1, 5), times = rng.int(3, 4);
+      let acc = init; const out = [];
+      for (let i = 1; i <= times; i++) { acc += i; out.push(acc); }
+      return {
+        code: `#include <stdio.h>\n\nint step(int k) {\n    static int acc = ${init};\n    acc += k;\n    return acc;\n}\n\nint main(void) {\n    for (int i = 1; i <= ${times}; ++i)\n        printf("%d ", step(i));\n    return 0;\n}`,
+        answer: out.join(" "),
+        explain: `Biến <code>static int acc = ${init}</code> chỉ khởi tạo 1 lần và giữ nguyên giá trị giữa các lần gọi <code>step(i)</code>. Sau mỗi lần cộng <code>i = 1..${times}</code> thu được: <code>${out.join(" ")}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch4_static_vs_auto", chapter: 4, title: "Static vs automatic local variable",
+    gen() {
+      const initA = rng.int(1, 3), initB = rng.int(1, 3), inc = rng.int(2, 4);
+      const out = []; let b = initB;
+      for (let i = 0; i < 3; i++) { const a = initA + inc; b += inc; out.push(`${a}:${b}`); }
+      return {
+        code: `#include <stdio.h>\n\nvoid run(void) {\n    int a = ${initA};\n    static int b = ${initB};\n    a += ${inc};\n    b += ${inc};\n    printf("%d:%d ", a, b);\n}\n\nint main(void) {\n    run(); run(); run();\n    return 0;\n}`,
+        answer: out.join(" "),
+        explain: `Biến tự động <code>a</code> luôn khởi tạo lại bằng <code>${initA}</code> ở mỗi lần gọi nên luôn in <code>${initA + inc}</code>. Biến <code>static int b</code> giữ giá trị cộng dồn <code>+${inc}</code> qua 3 lần gọi: <code>${out.join(" ")}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch4_scope_shadow", chapter: 4, title: "Global variable and parameter shadowing",
+    gen() {
+      const g0 = rng.int(5, 15), add1 = rng.int(3, 9), add2 = rng.int(2, 8);
+      const ans = g0 + add2;
+      return {
+        code: `#include <stdio.h>\n\nint g = ${g0};\n\nvoid tweak(int g) { g += ${add1}; }\nvoid bump(void)   { g += ${add2}; }\n\nint main(void) {\n    tweak(g);\n    bump();\n    printf("%d", g);\n    return 0;\n}`,
+        answer: `${ans}`,
+        explain: `Trong <code>tweak(int g)</code>, tham số cục bộ <code>g</code> che khuất (shadow) biến toàn cục nên <code>g += ${add1}</code> không làm đổi biến toàn cục. Chỉ có <code>bump()</code> cộng <code>${add2}</code> vào <code>g</code> toàn cục: <code>${g0} + ${add2} = ${ans}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch4_recursion_sum", chapter: 4, title: "Recursive function return value",
+    gen() {
+      const n1 = rng.pick([5, 7]), n2 = rng.pick([4, 6]);
+      const base = rng.int(1, 2);
+      function f(n) { return n <= 1 ? base : n + f(n - 2); }
+      const r1 = f(n1), r2 = f(n2);
+      return {
+        code: `#include <stdio.h>\n\nint f(int n) {\n    if (n <= 1) return ${base};\n    return n + f(n - 2);\n}\n\nint main(void) {\n    printf("%d %d", f(${n1}), f(${n2}));\n    return 0;\n}`,
+        answer: `${r1} ${r2}`,
+        explain: `Triển khai đệ quy giảm 2 đơn vị tới điều kiện dừng <code>n &lt;= 1</code> (trả về <code>${base}</code>): <code>f(${n1}) = ${r1}</code> và <code>f(${n2}) = ${r2}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch4_recursion_order", chapter: 4, title: "Recursion stack print order",
+    gen() {
+      const n = rng.int(3, 5), mul = rng.int(2, 3);
+      const out = [];
+      for (let i = 1; i <= n; i++) out.push(i * mul);
+      return {
+        code: `#include <stdio.h>\n\nvoid trace(int n) {\n    if (n == 0) return;\n    trace(n - 1);\n    printf("%d ", n * ${mul});\n}\n\nint main(void) {\n    trace(${n});\n    return 0;\n}`,
+        answer: out.join(" "),
+        explain: `Lệnh <code>printf</code> nằm sau lời gọi đệ quy <code>trace(n - 1)</code> nên in theo thứ tự rút khỏi ngăn xếp (từ <code>n = 1</code> đến <code>${n}</code>): <code>${out.join(" ")}</code>.`
+      };
+    }
+  },
+
+  /* ---------- CHAPTER 5 (5 generators) ---------- */
+  {
+    id: "ch5_partial_init", chapter: 5, title: "Partial array initialization and sizeof",
+    gen() {
+      const len = rng.int(5, 7);
+      const v0 = rng.int(1, 5), v1 = rng.int(1, 5), v2 = rng.int(1, 5);
+      const s = v0 * 1 + v1 * 2 + v2 * 3;
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a[${len}] = {${v0}, ${v1}, ${v2}};\n    int n = sizeof a / sizeof a[0];\n    int s = 0;\n    for (int i = 0; i < n; ++i)\n        s += a[i] * (i + 1);\n    printf("%d %d", n, s);\n    return 0;\n}`,
+        answer: `${len} ${s}`,
+        explain: `Mảng có kích thước <code>n = ${len}</code>, các phần tử chưa liệt kê tự khởi tạo bằng <code>0</code>. Tổng <code>s = ${v0}*1 + ${v1}*2 + ${v2}*3 = ${s}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch5_array_shift", chapter: 5, title: "Passing an array to a function",
+    gen() {
+      const a = rng.distinct(4, 2, 25);
+      const shifted = [a[1], a[2], a[3], a[0]];
+      return {
+        code: `#include <stdio.h>\n\nvoid shiftLeft(int a[], int n) {\n    int first = a[0];\n    for (int i = 0; i < n - 1; ++i)\n        a[i] = a[i + 1];\n    a[n - 1] = first;\n}\n\nint main(void) {\n    int a[4] = {${a.join(", ")}};\n    shiftLeft(a, 4);\n    printf("%d %d", a[0], a[3]);\n    return 0;\n}`,
+        answer: `${shifted[0]} ${shifted[3]}`,
+        explain: `Truyền mảng vào hàm sẽ sửa trực tiếp mảng gốc. Sau khi xoay trái 1 vị trí, mảng thành <code>{${shifted.join(", ")}}</code> nên <code>a[0] = ${shifted[0]}</code>, <code>a[3] = ${shifted[3]}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch5_freq_array", chapter: 5, title: "Frequency counting with an array",
+    gen() {
+      const data = Array.from({ length: 7 }, () => rng.int(0, 3));
+      const freq = [0, 0, 0, 0];
+      data.forEach(v => freq[v]++);
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int data[] = {${data.join(", ")}};\n    int freq[4] = {0};\n    for (int i = 0; i < 7; ++i)\n        freq[data[i]]++;\n    for (int i = 0; i < 4; ++i)\n        printf("%d ", freq[i]);\n    return 0;\n}`,
+        answer: freq.join(" "),
+        explain: `Đếm số lần xuất hiện của các giá trị <code>0, 1, 2, 3</code> trong mảng <code>data</code> lần lượt là <code>${freq.join(", ")}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch5_sorted_insert", chapter: 5, title: "Inserting into a sorted array",
+    gen() {
+      const base = rng.distinct(4, 2, 22).sort((x, y) => x - y);
+      let x = rng.int(base[0] + 1, base[3] - 1);
+      while (base.includes(x)) x++;
+      const res = [...base, x].sort((a, b) => a - b);
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a[6] = {${base.join(", ")}};\n    int n = 4, x = ${x}, i;\n    for (i = n - 1; i >= 0 && a[i] > x; --i)\n        a[i + 1] = a[i];\n    a[i + 1] = x;\n    n++;\n    for (i = 0; i < n; ++i)\n        printf("%d ", a[i]);\n    return 0;\n}`,
+        answer: res.join(" "),
+        explain: `Vòng lặp dịch các phần tử lớn hơn <code>${x}</code> sang phải 1 ô rồi chèn <code>${x}</code> vào đúng vị trí tăng dần &rarr; <code>${res.join(" ")}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch5_matrix_2d", chapter: 5, title: "Two-dimensional array diagonals",
+    gen() {
+      const m = Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => rng.int(1, 9)));
+      const d1 = m[0][0] + m[1][1] + m[2][2];
+      const d2 = m[0][2] + m[1][1] + m[2][0];
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int m[3][3] = {\n        {${m[0].join(", ")}},\n        {${m[1].join(", ")}},\n        {${m[2].join(", ")}}\n    };\n    int d1 = 0, d2 = 0;\n    for (int i = 0; i < 3; ++i) {\n        d1 += m[i][i];\n        d2 += m[i][2 - i];\n    }\n    printf("%d %d", d1, d2);\n    return 0;\n}`,
+        answer: `${d1} ${d2}`,
+        explain: `Đường chéo chính <code>d1 = ${m[0][0]} + ${m[1][1]} + ${m[2][2]} = ${d1}</code>; đường chéo phụ <code>d2 = ${m[0][2]} + ${m[1][1]} + ${m[2][0]} = ${d2}</code>.`
+      };
+    }
+  },
+
+  /* ---------- CHAPTER 6: POINTERS (10 generators) ---------- */
+  {
+    id: "ch6_scalar_alias", chapter: 6, title: "Pointer reassignment and aliasing",
+    gen() {
+      const x0 = rng.int(3, 9), y0 = rng.int(10, 20), add = rng.int(2, 6);
+      const x = x0 + add;
+      const y = y0 - x;
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int x = ${x0}, y = ${y0};\n    int *p = &x;\n    *p += ${add};\n    p = &y;\n    *p -= x;\n    printf("%d %d %d", x, y, *p);\n    return 0;\n}`,
+        answer: `${x} ${y} ${y}`,
+        explain: `Ban đầu <code>p</code> trỏ tới <code>x</code>: <code>*p += ${add}</code> làm <code>x = ${x}</code>. Sau đó <code>p</code> đổi sang trỏ <code>y</code>: <code>*p -= x</code> làm <code>y = ${y0} - ${x} = ${y}</code>, và <code>*p = ${y}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch6_pre_post_deref", chapter: 6, title: "Dereference with increment (*p++ vs (*p)++)",
+    gen() {
+      const a = rng.distinct(4, 5, 35);
+      const x = a[0];
+      const y = a[1];
+      const after = a[1] + 1;
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a[4] = {${a.join(", ")}};\n    int *p = a;\n    int x = *p++;\n    int y = (*p)++;\n    printf("%d %d %d", x, y, *p);\n    return 0;\n}`,
+        answer: `${x} ${y} ${after}`,
+        explain: `<code>x = *p++</code> đọc <code>a[0] = ${x}</code> rồi dịch <code>p</code> sang <code>&amp;a[1]</code>. Sau đó <code>y = (*p)++</code> đọc <code>a[1] = ${y}</code> rồi tăng <code>a[1]</code> lên <code>${after}</code> (<code>p</code> vẫn trỏ <code>a[1]</code>).`
+      };
+    }
+  },
+  {
+    id: "ch6_pre_inc_ptr", chapter: 6, title: "Pre-increment pointer (*++b)",
+    gen() {
+      const a = rng.distinct(4, 3, 40);
+      const start = rng.pick([0, 1]);
+      const ans = a[start + 1];
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a[4] = {${a.join(", ")}};\n    int *b = &a[${start}];\n    int S = *++b;\n    printf("%d", S);\n    return 0;\n}`,
+        answer: `${ans}`,
+        explain: `Toán tử <code>++b</code> chạy trước <code>*</code>, dịch con trỏ từ <code>&amp;a[${start}]</code> sang <code>&amp;a[${start+1}]</code>, sau đó giải tham chiếu lấy <code>a[${start+1}] = ${ans}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch6_moving_ptr", chapter: 6, title: "Moving a pointer and pointer difference",
+    gen() {
+      const a = rng.distinct(6, -15, 30);
+      const idx = rng.pick([3, 4]);
+      const v1 = a[idx] - 1;
+      const v2 = a[idx - 2];
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a[] = {${a.join(", ")}};\n    int *pt = &a[${idx}];\n    (*pt)--;\n    printf("%d ", *pt);\n    pt = pt - 2;\n    printf("%d", *pt);\n    return 0;\n}`,
+        answer: `${v1} ${v2}`,
+        explain: `<code>pt</code> trỏ tới <code>a[${idx}] = ${a[idx]}</code>. Lệnh <code>(*pt)--</code> giảm giá trị xuống <code>${v1}</code>. Sau đó <code>pt = pt - 2</code> lùi về <code>a[${idx - 2}] = ${v2}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch6_neg_index", chapter: 6, title: "Negative offset pointer indexing",
+    gen() {
+      const a = rng.distinct(5, 4, 35);
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a[] = {${a.join(", ")}};\n    int *p = &a[2];\n    printf("%d %d %d", p[-1], p[0], p[2]);\n    return 0;\n}`,
+        answer: `${a[1]} ${a[2]} ${a[4]}`,
+        explain: `Với <code>p = &amp;a[2]</code>: <code>p[-1] = *(p - 1) = a[1] = ${a[1]}</code>, <code>p[0] = a[2] = ${a[2]}</code>, <code>p[2] = a[4] = ${a[4]}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch6_ptr_vs_val_param", chapter: 6, title: "Pointer parameter vs value parameter",
+    gen() {
+      const [x0, y0] = rng.distinct(2, 4, 30);
+      return {
+        code: `#include <stdio.h>\n\nvoid Func(int *a, int b) {\n    int tmp = *a;\n    *a = b;\n    b = tmp;\n}\n\nint main(void) {\n    int x = ${x0}, y = ${y0};\n    Func(&x, y);\n    printf("%d %d", x, y);\n    return 0;\n}`,
+        answer: `${y0} ${y0}`,
+        explain: `Tham số <code>a</code> là con trỏ trỏ tới <code>x</code> nên <code>*a = b</code> đổi <code>x = ${y0}</code>. Còn <code>b</code> là truyền tham trị (bản sao của <code>y</code>) nên <code>b = tmp</code> không thay đổi <code>y</code> (vẫn là <code>${y0}</code>).`
+      };
+    }
+  },
+  {
+    id: "ch6_two_ptrs_same", chapter: 6, title: "Two pointers aliasing one element",
+    gen() {
+      const a0 = rng.distinct(3, 1, 9);
+      const add = rng.int(2, 4), mul = rng.int(2, 3);
+      const a = a0.slice();
+      a[1] = (a[1] + add) * mul;
+      a[0] = a[0] + add;
+      a[2] = a[2] * mul;
+      return {
+        code: `#include <stdio.h>\n\nvoid update(int *p, int *q) {\n    *p += ${add};\n    *q *= ${mul};\n}\n\nint main(void) {\n    int a[] = {${a0.join(", ")}};\n    int *p = a;\n    update(p + 1, &a[1]);\n    update(p, p + 2);\n    printf("%d %d %d", *p, a[1], a[2]);\n    return 0;\n}`,
+        answer: `${a[0]} ${a[1]} ${a[2]}`,
+        explain: `Lần gọi đầu <code>update(p + 1, &amp;a[1])</code> truyền hai con trỏ cùng trỏ vào <code>a[1]</code>: <code>a[1] = (${a0[1]} + ${add}) * ${mul} = ${a[1]}</code>. Lần gọi hai đổi <code>a[0] = ${a0[0]} + ${add} = ${a[0]}</code> và <code>a[2] = ${a0[2]} * ${mul} = ${a[2]}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch6_swap_ptr_copies", chapter: 6, title: "Swapping local pointer copies",
+    gen() {
+      const [x0, y0] = rng.distinct(2, 2, 15);
+      const add = rng.int(5, 12);
+      const y = y0 + add;
+      return {
+        code: `#include <stdio.h>\n\nvoid mix(int *p, int *q) {\n    int *tmp = p;\n    p = q;\n    q = tmp;\n    *p += ${add};\n}\n\nint main(void) {\n    int x = ${x0}, y = ${y0};\n    mix(&x, &y);\n    printf("%d %d", x, y);\n    return 0;\n}`,
+        answer: `${x0} ${y}`,
+        explain: `Sau 3 dòng hoán đổi con trỏ cục bộ, <code>p</code> trỏ sang <code>y</code> còn <code>q</code> trỏ sang <code>x</code>. Do đó <code>*p += ${add}</code> cộng vào <code>y</code> (&rarr; <code>${y}</code>), còn <code>x</code> vẫn giữ nguyên <code>${x0}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch6_double_ptr", chapter: 6, title: "Pointer to pointer (int **)",
+    gen() {
+      const [a0, b0] = rng.distinct(2, 3, 12);
+      const add = rng.int(3, 8), mul = rng.int(2, 3);
+      const a = a0 + add, b = b0 * mul;
+      return {
+        code: `#include <stdio.h>\n\nint main(void) {\n    int a = ${a0}, b = ${b0};\n    int *p = &a;\n    int **pp = &p;\n    **pp += ${add};\n    *pp = &b;\n    *p *= ${mul};\n    printf("%d %d %d", a, b, *p);\n    return 0;\n}`,
+        answer: `${a} ${b} ${b}`,
+        explain: `<code>**pp += ${add}</code> tác động tới <code>a</code> &rarr; <code>a = ${a}</code>. Lệnh <code>*pp = &amp;b</code> đổi con trỏ <code>p</code> sang trỏ <code>b</code>. Tiếp theo <code>*p *= ${mul}</code> nhân <code>b</code> lên <code>${b}</code>.`
+      };
+    }
+  },
+  {
+    id: "ch6_dynamic_filter", chapter: 6, title: "Dynamic allocation and filtering",
+    gen() {
+      const a = Array.from({ length: 6 }, () => rng.int(-6, 9));
+      const evens = a.filter(v => v % 2 === 0);
+      const out = `${evens.length}:` + (evens.length ? " " + evens.join(" ") : "");
+      return {
+        code: `#include <stdio.h>\n#include <stdlib.h>\n\nint copyEven(const int *a, int *b, int n) {\n    int k = 0;\n    for (int i = 0; i < n; ++i)\n        if (*(a + i) % 2 == 0)\n            *(b + k++) = *(a + i);\n    return k;\n}\n\nint main(void) {\n    int a[] = {${a.join(", ")}};\n    int *b = malloc(6 * sizeof *b);\n    if (!b) return 1;\n    int n = copyEven(a, b, 6);\n    printf("%d:", n);\n    for (int i = 0; i < n; ++i)\n        printf(" %d", b[i]);\n    free(b);\n    return 0;\n}`,
+        answer: out,
+        explain: `Hàm <code>copyEven</code> lọc các phần tử chẵn (<code>% 2 == 0</code>, kể cả số <code>0</code> và số chẵn âm) trong <code>{${a.join(", ")}}</code>: có <code>${evens.length}</code> phần tử${evens.length ? ` là <code>${evens.join(", ")}</code>` : ""}.`
+      };
+    }
+  }
+];
+
+/* ============================================================================
+   BUILT-IN FIXED EXAM SETS (REAL 2025-2026 + PRACTICE SET 01 + SET 02)
+============================================================================ */
+const FIXED_EXAMS = {
+  real2025: {
+    title: "Đề thi thật HK1 2025–2026 (CCPE130064E)",
+    questions: [
+      { chapter: 6, title: "Dynamic allocation", answer: "18", code: `#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n = 4, S = 12;\n    int *a = malloc(n * sizeof *a);\n    if (!a) return 1;\n    for (int i = 0; i < n; ++i)\n        *(a + i) = S + 2 * i;\n    S = *(a + 3);\n    printf("%d", S);\n    free(a);\n    return 0;\n}`, explain: `Gán <code>a = {12, 14, 16, 18}</code>, sau đó <code>S = *(a + 3) = 18</code>.` },
+      { chapter: 5, title: "Conditional copy", answer: "6", code: `#include <stdio.h>\n\nint main(void) {\n    int a[6] = {2026, 06, 07, 3};\n    int b[3] = {0, 8};\n    for (int i = 0; i < 4; ++i)\n        if (a[i] % 2 == 0)\n            b[i] = a[i];\n    printf("%d", b[1]);\n    return 0;\n}`, explain: `<code>a[0] = 2026</code> chẵn → <code>b[0] = 2026</code>; <code>a[1] = 6</code> chẵn → <code>b[1] = 6</code>; <code>7, 3</code> lẻ nên bỏ qua.` },
+      { chapter: 6, title: "Pointer expressions", answer: "8", code: `#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *a = malloc(5 * sizeof *a);\n    if (!a) return 1;\n    for (int i = 0; i < 5; ++i)\n        *(a + i) = 3;\n    int S = *a + 2 + *(a + 3);\n    printf("%d", S);\n    free(a);\n    return 0;\n}`, explain: `Mọi phần tử bằng <code>3</code>, nên <code>S = 3 + 2 + 3 = 8</code>.` },
+      { chapter: 6, title: "Base address and offset", answer: "2038", code: `#include <stdio.h>\n\nint main(void) {\n    int b[3] = {12, 6, 2026};\n    int *a = b;\n    int S = *(a + 2) + *a;\n    printf("%d", S);\n    return 0;\n}`, explain: `<code>*(a + 2) + *a = b[2] + b[0] = 2026 + 12 = 2038</code>.` },
+      { chapter: 3, title: "Loop termination", answer: "9", code: `#include <stdio.h>\n\nint main(void) {\n    int a = 16, b = 06;\n    for (; a != 4; )\n        a--;\n    if (a % 2 == 1)\n        b += 1;\n    else\n        b += 3;\n    printf("%d", b);\n    return 0;\n}`, explain: `Vòng lặp dừng khi <code>a = 4</code> (chẵn) → nhánh <code>else</code>: <code>b = 6 + 3 = 9</code>.` },
+      { chapter: 6, title: "Traversing an array", answer: "26 2 6 12 4 4 6", code: `#include <stdio.h>\n\nint main(void) {\n    int b[5] = {26, 2, 06, 12, 04};\n    int *bPtr = b;\n    for (int i = 0; i < 5; ++i)\n        printf("%d ", *(bPtr + i));\n    int *cPtr = bPtr + 4;\n    printf("%d ", *cPtr);\n    cPtr -= 2;\n    printf("%d", *cPtr);\n    return 0;\n}`, explain: `In 5 phần tử <code>26 2 6 12 4</code>, sau đó <code>*cPtr = b[4] = 4</code>, lùi 2 ô lấy <code>b[2] = 6</code>.` },
+      { chapter: 6, title: "Value or address?", answer: "1", code: `#include <stdio.h>\n\nint main(void) {\n    int a[30] = {0, 3, 6, 12, 2026};\n    int *b = &a[1];\n    int S = *b - 2;\n    printf("%d", S);\n    return 0;\n}`, explain: `<code>*b = a[1] = 3</code>, nên <code>*b - 2 = 3 - 2 = 1</code>.` },
+      { chapter: 6, title: "Function parameters", answer: "26 26", code: `#include <stdio.h>\n\nvoid Func(int *a, int b) {\n    int tam = *a;\n    *a = b;\n    b = tam;\n}\n\nint main(void) {\n    int x = 6, y = 26;\n    Func(&x, y);\n    printf("%d %d", x, y);\n    return 0;\n}`, explain: `<code>*a = b</code> đổi <code>x = 26</code>, còn <code>b</code> là tham trị nên <code>y</code> giữ nguyên <code>26</code>.` },
+      { chapter: 6, title: "First element", answer: "3", code: `#include <stdio.h>\n\nint main(void) {\n    int a[4] = {3, 6, 26};\n    int *b = a;\n    int S = *b;\n    printf("%d", S);\n    return 0;\n}`, explain: `<code>b = a</code> trỏ tới <code>a[0] = 3</code>.` },
+      { chapter: 4, title: "Local scope", answer: "6 3 4 26", code: `#include <stdio.h>\n\nvoid Func(void) {\n    int x[4] = {6, 3, 4, 26};\n    for (int i = 0; i < 4; ++i)\n        printf("%d ", x[i]);\n}\n\nint main(void) {\n    int x[3] = {2};\n    if (x[0] == 2) Func();\n    return 0;\n}`, explain: `<code>x[0] == 2</code> đúng nên gọi <code>Func()</code>, in mảng cục bộ <code>6 3 4 26</code>.` },
+      { chapter: 6, title: "Pre-increment", answer: "26", code: `#include <stdio.h>\n\nint main(void) {\n    int a[3] = {6, 8, 26};\n    int *b = &a[1];\n    int S = *++b;\n    printf("%d", S);\n    return 0;\n}`, explain: `<code>++b</code> dịch sang <code>&amp;a[2]</code> trước, sau đó lấy <code>a[2] = 26</code>.` },
+      { chapter: 3, title: "Counting iterations", answer: "5", code: `#include <stdio.h>\n\nint main(void) {\n    int b = 0;\n    for (int i = 5; i >= 1; --i)\n        b++;\n    printf("%d", b);\n    return 0;\n}`, explain: `Vòng lặp chạy với <code>i = 5, 4, 3, 2, 1</code> (5 lần) → <code>b = 5</code>.` },
+      { chapter: 6, title: "Aliasing a scalar", answer: "2081", code: `#include <stdio.h>\n\nint main(void) {\n    int a = 260;\n    int *p = &a;\n    *p *= 8;\n    a++;\n    printf("%d", *p);\n    return 0;\n}`, explain: `<code>a = 260 * 8 = 2080</code>, sau đó <code>a++</code> → <code>2081</code>.` },
+      { chapter: 6, title: "Moving a pointer", answer: "7 14", code: `#include <stdio.h>\n\nint main(void) {\n    int a[] = {-16, 14, 13, 8, 26};\n    int *pt = &a[3];\n    (*pt)--;\n    printf("%d ", *pt);\n    pt = pt - 2;\n    printf("%d", *pt);\n    return 0;\n}`, explain: `<code>a[3]</code> giảm từ <code>8</code> xuống <code>7</code>; lùi 2 vị trí về <code>a[1] = 14</code>.` },
+      { chapter: 4, title: "Return value", answer: "24", code: `#include <stdio.h>\n\nint Mul(int a, int b) {\n    b = b + 3;\n    return a * b;\n}\n\nint main(void) {\n    int a[] = {2, 4, 8, 7};\n    int Re = Mul(a[0], a[2]);\n    printf("%d", Re + 2);\n    return 0;\n}`, explain: `<code>Mul(2, 8) = 2 * (8 + 3) = 22</code>, sau đó <code>22 + 2 = 24</code>.` },
+      { chapter: 6, title: "Updating an array in place", answer: "9999", code: `#include <stdio.h>\n\nint main(void) {\n    int a[] = {3, 4, 6, 10, -12};\n    int *p = a;\n    int b = a[2];\n    for (int i = 0; i < 4; ++i) {\n        a[i] = 3;\n        printf("%d", *(p + i) + b);\n    }\n    return 0;\n}`, explain: `<code>b = 6</code> lưu trước vòng lặp; mỗi lần in <code>3 + 6 = 9</code> không có dấu cách → <code>9999</code>.` },
+      { chapter: 6, title: "Swapping array elements", answer: "7 8 4 2", code: `#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\n\nint main(void) {\n    int a[] = {2, 4, 8, 7};\n    swap(a, a + 3);\n    swap(a + 1, a + 2);\n    for (int i = 0; i < 4; ++i)\n        printf("%d ", a[i]);\n    return 0;\n}`, explain: `Đảo cặp đầu-cuối và cặp giữa: <code>{2, 4, 8, 7} → {7, 8, 4, 2}</code>.` },
+      { chapter: 6, title: "A subarray as an argument", answer: "27 6", code: `#include <stdio.h>\n\nint sum(const int *p, int n) {\n    int s = 0;\n    for (int i = 0; i < n; ++i)\n        s += *(p + i);\n    return s;\n}\n\nint main(void) {\n    int a[] = {3, 6, 9, 12, 15};\n    int s = sum(a + 1, 3);\n    printf("%d %d", s, a[1]);\n    return 0;\n}`, explain: `Tổng <code>a[1] + a[2] + a[3] = 6 + 9 + 12 = 27</code>, và <code>a[1] = 6</code>.` },
+      { chapter: 6, title: "Two pointers to one element", answer: "3 18 21", code: `#include <stdio.h>\n\nvoid update(int *p, int *q) {\n    *p += 2;\n    *q *= 3;\n}\n\nint main(void) {\n    int a[] = {1, 4, 7};\n    int *p = a;\n    update(p + 1, &a[1]);\n    update(p, p + 2);\n    printf("%d %d %d", *p, a[1], a[2]);\n    return 0;\n}`, explain: `<code>a[1] = (4 + 2) * 3 = 18</code>; <code>a[0] = 1 + 2 = 3</code>; <code>a[2] = 7 * 3 = 21</code>.` },
+      { chapter: 6, title: "Filtering even values", answer: "4: -4 0 6 6", code: `#include <stdio.h>\n#include <stdlib.h>\n\nint copyEven(const int *a, int *b, int n) {\n    int k = 0;\n    for (int i = 0; i < n; ++i)\n        if (*(a + i) % 2 == 0)\n            *(b + k++) = *(a + i);\n    return k;\n}\n\nint main(void) {\n    int a[] = {3, -4, 0, 6, 7, 6, 9};\n    int *b = malloc(7 * sizeof *b);\n    if (!b) return 1;\n    int n = copyEven(a, b, 7);\n    printf("%d:", n);\n    for (int i = 0; i < n; ++i)\n        printf(" %d", b[i]);\n    free(b);\n    return 0;\n}`, explain: `4 số chẵn là <code>-4, 0, 6, 6</code> → in <code>4: -4 0 6 6</code>.` }
+    ]
+  },
+
+  set01: {
+    title: "Đề ôn giữa kỳ – Set 01 (Ch. 1 – Ch. 6)",
+    questions: [
+      { chapter: 1, title: "Integer division and remainder", answer: "8 -3 -2", code: `#include <stdio.h>\n\nint main(void) {\n    int a = 17, b = 5, c = -17;\n    int x = a / b * 2 + a % b;\n    int y = c / b;\n    int z = c % b;\n    printf("%d %d %d", x, y, z);\n    return 0;\n}`, explain: `<code>x = 3*2 + 2 = 8</code>; <code>-17 / 5 = -3</code>; <code>-17 % 5 = -2</code>.` },
+      { chapter: 2, title: "Postfix vs prefix increment", answer: "8 10 10 4", code: `#include <stdio.h>\n\nint main(void) {\n    int a = 4, b = 4;\n    int x = a++ * 2;\n    int y = ++b * 2;\n    a += b--;\n    printf("%d %d %d %d", x, y, a, b);\n    return 0;\n}`, explain: `<code>x = 8 (a=5)</code>, <code>y = 10 (b=5)</code>, <code>a = 5+5 = 10 (b=4)</code>.` },
+      { chapter: 2, title: "Nested conditions and ternary", answer: "25", code: `#include <stdio.h>\n\nint main(void) {\n    int x = 15, y = 4, r = 0;\n    if (x % 3 == 0) {\n        if (y > 5) r = 10;\n        else r = (x > 12) ? 20 : 30;\n    } else {\n        r = 40;\n    }\n    r += (y * 4 > x) ? 5 : -5;\n    printf("%d", r);\n    return 0;\n}`, explain: `<code>r = 20</code> sau khối <code>if</code>, rồi <code>16 &gt; 15</code> đúng nên <code>r += 5 = 25</code>.` },
+      { chapter: 2, title: "Reversing digits with while", answer: "5402 11", code: `#include <stdio.h>\n\nint main(void) {\n    int n = 2045, rev = 0, sum = 0;\n    while (n > 0) {\n        int d = n % 10;\n        rev = rev * 10 + d;\n        sum += d;\n        n /= 10;\n    }\n    printf("%d %d", rev, sum);\n    return 0;\n}`, explain: `Đảo ngược <code>2045</code> thành <code>5402</code>, tổng chữ số <code>11</code>.` },
+      { chapter: 3, title: "Switch fall-through", answer: "17", code: `#include <stdio.h>\n\nint main(void) {\n    int s = 1;\n    for (int i = 1; i <= 3; ++i) {\n        switch (i) {\n            case 1: s += 2;\n            case 2: s *= 2; break;\n            default: s += 5;\n        }\n    }\n    printf("%d", s);\n    return 0;\n}`, explain: `<code>i=1</code>: (1+2)*2 = 6; <code>i=2</code>: 6*2 = 12; <code>i=3</code>: 12+5 = 17.` },
+      { chapter: 3, title: "Short-circuit evaluation", answer: "0 1 3 5", code: `#include <stdio.h>\n\nint main(void) {\n    int a = 0, b = 3, c = 5;\n    int r1 = (a != 0) && (++b > 0);\n    int r2 = (b == 3) || (++c > 0);\n    printf("%d %d %d %d", r1, r2, b, c);\n    return 0;\n}`, explain: `Cả <code>++b</code> và <code>++c</code> đều không được chạy do short-circuit.` },
+      { chapter: 3, title: "Break and continue in a loop", answer: "19", code: `#include <stdio.h>\n\nint main(void) {\n    int sum = 0;\n    for (int i = 1; i <= 10; ++i) {\n        if (i % 3 == 0) continue;\n        if (i == 8) break;\n        sum += i;\n    }\n    printf("%d", sum);\n    return 0;\n}`, explain: `Tổng <code>1 + 2 + 4 + 5 + 7 = 19</code>.` },
+      { chapter: 4, title: "Static local variable", answer: "3 5 8", code: `#include <stdio.h>\n\nint step(int k) {\n    static int acc = 2;\n    acc += k;\n    return acc;\n}\n\nint main(void) {\n    for (int i = 1; i <= 3; ++i)\n        printf("%d ", step(i));\n    return 0;\n}`, explain: `<code>acc</code> tăng cộng dồn: <code>2+1=3</code>, <code>3+2=5</code>, <code>5+3=8</code>.` },
+      { chapter: 4, title: "Global and local shadowing", answer: "14", code: `#include <stdio.h>\n\nint g = 10;\n\nvoid tweak(int g) { g += 5; }\nvoid bump(void)   { g += 4; }\n\nint main(void) {\n    tweak(g);\n    bump();\n    printf("%d", g);\n    return 0;\n}`, explain: `<code>tweak</code> chỉ sửa tham số cục bộ; <code>bump</code> tăng <code>g</code> toàn cục lên <code>14</code>.` },
+      { chapter: 4, title: "Simple recursion", answer: "9 13", code: `#include <stdio.h>\n\nint f(int n) {\n    if (n <= 1) return 1;\n    return n + f(n - 2);\n}\n\nint main(void) {\n    printf("%d %d", f(5), f(6));\n    return 0;\n}`, explain: `<code>f(5) = 5+3+1 = 9</code>, <code>f(6) = 6+4+2+1 = 13</code>.` },
+      { chapter: 5, title: "Partial array initialization", answer: "6 15", code: `#include <stdio.h>\n\nint main(void) {\n    int a[6] = {2, 5, 1};\n    int n = sizeof a / sizeof a[0];\n    int s = 0;\n    for (int i = 0; i < n; ++i)\n        s += a[i] * (i + 1);\n    printf("%d %d", n, s);\n    return 0;\n}`, explain: `<code>n = 6</code>, <code>s = 2*1 + 5*2 + 1*3 = 15</code>.` },
+      { chapter: 5, title: "Passing an array to a function", answer: "20 10", code: `#include <stdio.h>\n\nvoid shiftLeft(int a[], int n) {\n    int first = a[0];\n    for (int i = 0; i < n - 1; ++i)\n        a[i] = a[i + 1];\n    a[n - 1] = first;\n}\n\nint main(void) {\n    int a[4] = {10, 20, 30, 40};\n    shiftLeft(a, 4);\n    printf("%d %d", a[0], a[3]);\n    return 0;\n}`, explain: `Mảng thành <code>{20, 30, 40, 10}</code> nên in <code>20 10</code>.` },
+      { chapter: 5, title: "Two-dimensional array diagonals", answer: "8 16", code: `#include <stdio.h>\n\nint main(void) {\n    int m[3][3] = {\n        {2, 1, 4},\n        {3, 5, 6},\n        {7, 8, 1}\n    };\n    int d1 = 0, d2 = 0;\n    for (int i = 0; i < 3; ++i) {\n        d1 += m[i][i];\n        d2 += m[i][2 - i];\n    }\n    printf("%d %d", d1, d2);\n    return 0;\n}`, explain: `<code>d1 = 2+5+1 = 8</code>, <code>d2 = 4+5+7 = 16</code>.` },
+      { chapter: 6, title: "Pointer reassignment and aliasing", answer: "8 4 4", code: `#include <stdio.h>\n\nint main(void) {\n    int x = 5, y = 12;\n    int *p = &x;\n    *p += 3;\n    p = &y;\n    *p -= x;\n    printf("%d %d %d", x, y, *p);\n    return 0;\n}`, explain: `<code>x = 8</code>, sau đó <code>y = 12 - 8 = 4</code> và <code>*p = 4</code>.` },
+      { chapter: 6, title: "Post-increment with dereference", answer: "10 20 21", code: `#include <stdio.h>\n\nint main(void) {\n    int a[4] = {10, 20, 30, 40};\n    int *p = a;\n    int x = *p++;\n    int y = (*p)++;\n    printf("%d %d %d", x, y, *p);\n    return 0;\n}`, explain: `<code>x = 10</code> (<code>p</code> sang <code>a[1]</code>), <code>y = 20</code> (<code>a[1]</code> thành <code>21</code>).` },
+      { chapter: 6, title: "Pointer difference", answer: "4 7", code: `#include <stdio.h>\n\nint main(void) {\n    int a[6] = {4, 9, 2, 7, 5, 8};\n    int *p = &a[1];\n    int *q = &a[5];\n    printf("%d %d", (int)(q - p), *(q - 2));\n    return 0;\n}`, explain: `<code>q - p = 5 - 1 = 4</code>; <code>*(q - 2) = a[3] = 7</code>.` },
+      { chapter: 6, title: "Returning a pointer to maximum", answer: "4 11 7 0 9", code: `#include <stdio.h>\n\nint *findMax(int *a, int n) {\n    int *best = a;\n    for (int i = 1; i < n; ++i)\n        if (*(a + i) > *best)\n            best = a + i;\n    return best;\n}\n\nint main(void) {\n    int a[5] = {4, 11, 7, 15, 9};\n    int *m = findMax(a, 5);\n    *m = 0;\n    for (int i = 0; i < 5; ++i)\n        printf("%d ", a[i]);\n    return 0;\n}`, explain: `Ghi đè phần tử lớn nhất <code>a[3] = 15</code> thành <code>0</code>.` },
+      { chapter: 6, title: "Subarray min and max via pointers", answer: "-2 12", code: `#include <stdio.h>\n\nvoid stats(const int *p, int n, int *mn, int *mx) {\n    *mn = *mx = *p;\n    for (int i = 1; i < n; ++i) {\n        if (p[i] < *mn) *mn = p[i];\n        if (p[i] > *mx) *mx = p[i];\n    }\n}\n\nint main(void) {\n    int a[] = {8, 3, 12, -2, 7, 5};\n    int lo, hi;\n    stats(a + 1, 4, &lo, &hi);\n    printf("%d %d", lo, hi);\n    return 0;\n}`, explain: `Đoạn con <code>{3, 12, -2, 7}</code> có min <code>-2</code>, max <code>12</code>.` },
+      { chapter: 6, title: "Reversing a subarray with pointers", answer: "1 5 4 3 2 6", code: `#include <stdio.h>\n\nvoid rev(int *l, int *r) {\n    while (l < r) {\n        int t = *l;\n        *l++ = *r;\n        *r-- = t;\n    }\n}\n\nint main(void) {\n    int a[] = {1, 2, 3, 4, 5, 6};\n    rev(a + 1, a + 4);\n    for (int i = 0; i < 6; ++i)\n        printf("%d ", a[i]);\n    return 0;\n}`, explain: `Đảo đoạn <code>a[1..4]</code> thành <code>5 4 3 2</code>.` },
+      { chapter: 6, title: "Dynamic prefix sums", answer: "2 8 13", code: `#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int a[] = {3, -1, 4, 2, 5};\n    int n = 5;\n    int *p = malloc(n * sizeof *p);\n    if (!p) return 1;\n    *p = a[0];\n    for (int i = 1; i < n; ++i)\n        *(p + i) = *(p + i - 1) + a[i];\n    printf("%d %d %d", p[1], p[3], *(p + 4));\n    free(p);\n    return 0;\n}`, explain: `Mảng cộng dồn <code>p = {3, 2, 6, 8, 13}</code> → in <code>2 8 13</code>.` }
+    ]
+  },
+
+  set02: {
+    title: "Đề ôn giữa kỳ – Set 02 (Ch. 1 – Ch. 6)",
+    questions: [
+      { chapter: 1, title: "Operator precedence and characters", answer: "E 3 2", code: `#include <stdio.h>\n\nint main(void) {\n    char ch = 'B';\n    int x = ch - 'A' + 3 * 4 / 5;\n    int y = 20 % 6 * 3 - 4;\n    printf("%c %d %d", ch + 3, x, y);\n    return 0;\n}`, explain: `<code>'B'+3='E'</code>, <code>x = 1 + 2 = 3</code>, <code>y = 2*3 - 4 = 2</code>.` },
+      { chapter: 2, title: "Compound assignment and modulo", answer: "6 16", code: `#include <stdio.h>\n\nint main(void) {\n    int a = 11, b = 4;\n    a += b * 2;\n    b *= a % 5;\n    a /= 3;\n    printf("%d %d", a, b);\n    return 0;\n}`, explain: `<code>a = 19</code>, <code>b = 4 * 4 = 16</code>, <code>a = 19 / 3 = 6</code>.` },
+      { chapter: 2, title: "Selection with logical operators", answer: "12", code: `#include <stdio.h>\n\nint main(void) {\n    int a = 6, b = 9, c = 0;\n    if (!c && a > b)\n        c = 1;\n    else if (a + b == 15 || b < 5)\n        c = 2;\n    else\n        c = 3;\n    if (c == 2 && !(b % 3))\n        c += 10;\n    printf("%d", c);\n    return 0;\n}`, explain: `<code>c = 2</code> rồi cộng thêm <code>10</code> thành <code>12</code>.` },
+      { chapter: 3, title: "Do-while loop execution", answer: "27 3", code: `#include <stdio.h>\n\nint main(void) {\n    int x = 1, count = 0;\n    do {\n        x *= 3;\n        count++;\n    } while (x < 20);\n    printf("%d %d", x, count);\n    return 0;\n}`, explain: `<code>x</code> qua <code>3, 9, 27</code> (3 lần).` },
+      { chapter: 3, title: "Nested loop counting", answer: "4", code: `#include <stdio.h>\n\nint main(void) {\n    int cnt = 0;\n    for (int i = 1; i <= 4; ++i)\n        for (int j = i + 1; j <= 4; ++j)\n            if ((i + j) % 2 == 1)\n                cnt++;\n    printf("%d", cnt);\n    return 0;\n}`, explain: `4 cặp có tổng lẻ: <code>(1,2), (1,4), (2,3), (3,4)</code>.` },
+      { chapter: 3, title: "Switch with remainder cases", answer: "11", code: `#include <stdio.h>\n\nint main(void) {\n    int score = 0;\n    for (int i = 0; i < 4; ++i) {\n        switch (i % 3) {\n            case 0: score += 3; break;\n            case 1: score += 1;\n            case 2: score += 2; break;\n        }\n    }\n    printf("%d", score);\n    return 0;\n}`, explain: `<code>+3 → +1+2 → +2 → +3 = 11</code>.` },
+      { chapter: 4, title: "Nested function calls", answer: "3", code: `#include <stdio.h>\n\nint pick(int a, int b) {\n    return (a > b) ? a - b : b - a;\n}\n\nint main(void) {\n    int r = pick(pick(3, 10), pick(12, 8));\n    printf("%d", r);\n    return 0;\n}`, explain: `<code>pick(7, 4) = 3</code>.` },
+      { chapter: 4, title: "Recursion print order", answer: "2 4 6 8", code: `#include <stdio.h>\n\nvoid trace(int n) {\n    if (n == 0) return;\n    trace(n - 1);\n    printf("%d ", n * 2);\n}\n\nint main(void) {\n    trace(4);\n    return 0;\n}`, explain: `In khi trả về từ đệ quy: <code>2 4 6 8</code>.` },
+      { chapter: 4, title: "Static vs automatic variable", answer: "3:3 3:5 3:7", code: `#include <stdio.h>\n\nvoid run(void) {\n    int a = 1;\n    static int b = 1;\n    a += 2;\n    b += 2;\n    printf("%d:%d ", a, b);\n}\n\nint main(void) {\n    run(); run(); run();\n    return 0;\n}`, explain: `<code>a</code> luôn là <code>3</code>; <code>b</code> tăng <code>3, 5, 7</code>.` },
+      { chapter: 4, title: "Recursive digit sum", answer: "22", code: `#include <stdio.h>\n\nint f(int n) {\n    if (n < 10) return n;\n    return (n % 10) + f(n / 10);\n}\n\nint main(void) {\n    printf("%d", f(4729));\n    return 0;\n}`, explain: `<code>4 + 7 + 2 + 9 = 22</code>.` },
+      { chapter: 5, title: "Frequency counting with an array", answer: "1 2 3 1", code: `#include <stdio.h>\n\nint main(void) {\n    int data[] = {2, 0, 2, 1, 2, 3, 1};\n    int freq[4] = {0};\n    for (int i = 0; i < 7; ++i)\n        freq[data[i]]++;\n    for (int i = 0; i < 4; ++i)\n        printf("%d ", freq[i]);\n    return 0;\n}`, explain: `Số lần xuất hiện của <code>0, 1, 2, 3</code> là <code>1 2 3 1</code>.` },
+      { chapter: 5, title: "Inserting into a sorted array", answer: "2 5 7 9 14", code: `#include <stdio.h>\n\nint main(void) {\n    int a[6] = {2, 5, 9, 14};\n    int n = 4, x = 7, i;\n    for (i = n - 1; i >= 0 && a[i] > x; --i)\n        a[i + 1] = a[i];\n    a[i + 1] = x;\n    n++;\n    for (i = 0; i < n; ++i)\n        printf("%d ", a[i]);\n    return 0;\n}`, explain: `Chèn <code>7</code> vào đúng thứ tự tăng dần: <code>2 5 7 9 14</code>.` },
+      { chapter: 5, title: "Two-dimensional array column sums", answer: "5 6 4", code: `#include <stdio.h>\n\nint main(void) {\n    int a[2][3] = {\n        {3, 1, 4},\n        {2, 5, 0}\n    };\n    for (int c = 0; c < 3; ++c) {\n        int sum = 0;\n        for (int r = 0; r < 2; ++r)\n            sum += a[r][c];\n        printf("%d ", sum);\n    }\n    return 0;\n}`, explain: `Tổng 3 cột là <code>3+2=5</code>, <code>1+5=6</code>, <code>4+0=4</code>.` },
+      { chapter: 6, title: "Pointer indexing with negative offset", answer: "10 15 25", code: `#include <stdio.h>\n\nint main(void) {\n    int a[] = {5, 10, 15, 20, 25};\n    int *p = &a[2];\n    printf("%d %d %d", p[-1], p[0], p[2]);\n    return 0;\n}`, explain: `<code>p[-1]=a[1]=10</code>, <code>p[0]=15</code>, <code>p[2]=25</code>.` },
+      { chapter: 6, title: "Swapping pointer copies", answer: "3 17", code: `#include <stdio.h>\n\nvoid mix(int *p, int *q) {\n    int *tmp = p;\n    p = q;\n    q = tmp;\n    *p += 10;\n}\n\nint main(void) {\n    int x = 3, y = 7;\n    mix(&x, &y);\n    printf("%d %d", x, y);\n    return 0;\n}`, explain: `Sau khi hoán đổi <code>p</code> và <code>q</code>, <code>*p += 10</code> cộng vào <code>y</code> → <code>3 17</code>.` },
+      { chapter: 6, title: "Pointer to pointer", answer: "10 18 18", code: `#include <stdio.h>\n\nint main(void) {\n    int a = 4, b = 9;\n    int *p = &a;\n    int **pp = &p;\n    **pp += 6;\n    *pp = &b;\n    *p *= 2;\n    printf("%d %d %d", a, b, *p);\n    return 0;\n}`, explain: `<code>a = 10</code>, sau đó <code>p</code> trỏ tới <code>b</code> và nhân đôi <code>b = 18</code>.` },
+      { chapter: 6, title: "Array of pointers", answer: "4 8 9", code: `#include <stdio.h>\n\nint main(void) {\n    int x = 2, y = 5, z = 8;\n    int *arr[3] = {&z, &x, &y};\n    for (int i = 0; i < 3; ++i)\n        *arr[i] += i + 1;\n    printf("%d %d %d", x, y, z);\n    return 0;\n}`, explain: `<code>z+=1 → 9</code>, <code>x+=2 → 4</code>, <code>y+=3 → 8</code>; in theo thứ tự <code>x, y, z</code> là <code>4 8 9</code>.` },
+      { chapter: 6, title: "Counting elements via pointer range", answer: "3", code: `#include <stdio.h>\n\nint countAbove(const int *begin, const int *end, int k) {\n    int c = 0;\n    for (const int *p = begin; p < end; ++p)\n        if (*p > k) ++c;\n    return c;\n}\n\nint main(void) {\n    int a[] = {4, 12, 7, 15, 9, 20};\n    int r = countAbove(a + 1, a + 5, 8);\n    printf("%d", r);\n    return 0;\n}`, explain: `Trong <code>{12, 7, 15, 9}</code> có 3 số lớn hơn <code>8</code>.` },
+      { chapter: 6, title: "Zero-initialized dynamic array", answer: "3 0 5 0 7 | 15", code: `#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = calloc(5, sizeof *p);\n    if (!p) return 1;\n    for (int i = 0; i < 5; i += 2)\n        *(p + i) = i + 3;\n    int s = 0;\n    for (int i = 0; i < 5; ++i) {\n        printf("%d ", p[i]);\n        s += p[i];\n    }\n    printf("| %d", s);\n    free(p);\n    return 0;\n}`, explain: `<code>calloc</code> khởi tạo toàn <code>0</code>; gán các chỉ số chẵn thành <code>3, 5, 7</code>, tổng <code>15</code>.` },
+      { chapter: 6, title: "Dynamic filtering and scaling", answer: "3: 8 10 4", code: `#include <stdio.h>\n#include <stdlib.h>\n\nint *filterPos(const int *a, int n, int *outLen) {\n    int *b = malloc(n * sizeof *b);\n    if (!b) return NULL;\n    int k = 0;\n    for (int i = 0; i < n; ++i)\n        if (a[i] > 0) b[k++] = a[i] * 2;\n    *outLen = k;\n    return b;\n}\n\nint main(void) {\n    int a[] = {-3, 4, 0, 5, -1, 2};\n    int m = 0;\n    int *res = filterPos(a, 6, &m);\n    if (!res) return 1;\n    printf("%d:", m);\n    for (int i = 0; i < m; ++i)\n        printf(" %d", *(res + i));\n    free(res);\n    return 0;\n}`, explain: `3 số dương <code>4, 5, 2</code> nhân đôi thành <code>8, 10, 4</code>.` }
+    ]
+  }
+};
+
+/* ============================================================================
+   SYNTAX HIGHLIGHTING FOR C11
+============================================================================ */
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function highlightC(code) {
+  const lines = code.split("\n");
+  return lines.map(line => {
+    if (/^\s*#/.test(line)) return `<span class="tok-prep">${escapeHtml(line)}</span>`;
+    let out = "", i = 0;
+    while (i < line.length) {
+      if (line[i] === '"' || line[i] === "'") {
+        const q = line[i]; let j = i + 1;
+        while (j < line.length && line[j] !== q) { if (line[j] === "\\") j++; j++; }
+        if (j < line.length) j++;
+        out += `<span class="tok-str">${escapeHtml(line.slice(i, j))}</span>`;
+        i = j; continue;
+      }
+      if (/[a-zA-Z_]/.test(line[i])) {
+        let j = i + 1;
+        while (j < line.length && /[a-zA-Z0-9_]/.test(line[j])) j++;
+        const word = line.slice(i, j);
+        if (/^(if|else|for|while|do|switch|case|default|break|continue|return|sizeof|static|const|NULL)$/.test(word))
+          out += `<span class="tok-kw">${word}</span>`;
+        else if (/^(int|char|void|double|float|long|short|unsigned|size_t)$/.test(word))
+          out += `<span class="tok-type">${word}</span>`;
+        else if (line[j] === "(")
+          out += `<span class="tok-fn">${word}</span>`;
+        else
+          out += word;
+        i = j; continue;
+      }
+      if (/[0-9]/.test(line[i])) {
+        let j = i + 1;
+        while (j < line.length && /[0-9a-fA-Fx]/.test(line[j])) j++;
+        out += `<span class="tok-num">${line.slice(i, j)}</span>`;
+        i = j; continue;
+      }
+      out += escapeHtml(line[i]);
+      i++;
+    }
+    return out;
+  }).join("\n");
+}
+
+/* ============================================================================
+   APP STATE & CONFIG
+============================================================================ */
+const STATS_KEY = "ccpe130064e_quiz_stats_v1";
+
+const config = {
+  chapters: new Set([1, 2, 3, 4, 5, 6]),
+  count: 10,
+  mode: "practice", // "practice" | "exam"
+  minutes: 0
+};
+
+let state = {
+  active: false,
+  title: "",
+  sourceType: "generated", // "generated" | "fixed" | "retry"
+  fixedKey: null,
+  mode: "practice",
+  minutes: 0,
+  questions: [],
+  answers: [],
+  checked: [],
+  flags: [],
+  idx: 0,
+  finished: false,
+  startedAt: 0,
+  remainingSec: 0,
+  timerId: null,
+  reviewFilter: "all"
+};
+
+/* ============================================================================
+   QUESTION GENERATION ENGINE
+============================================================================ */
+function generateExamQuestions(chapterSet, count) {
+  const chList = Array.from(chapterSet).sort((a, b) => a - b);
+  const poolByCh = {};
+  chList.forEach(c => {
+    poolByCh[c] = GENERATORS.filter(g => g.chapter === c);
+  });
+
+  // Balanced allocation: give Ch. 6 double weight when all 6 chapters selected and count >= 10
+  const chosenGens = [];
+  if (chList.length === 6 && count === 20) {
+    // Classic Midterm balance: Ch1(2), Ch2(3), Ch3(3), Ch4(3), Ch5(3), Ch6(6) = 20
+    const quota = { 1: 2, 2: 3, 3: 3, 4: 3, 5: 3, 6: 6 };
+    for (const c of chList) {
+      const shuffled = rng.shuffle(poolByCh[c]);
+      for (let k = 0; k < quota[c]; k++) chosenGens.push(shuffled[k % shuffled.length]);
+    }
+  } else {
+    // Round-robin across selected chapters with shuffled pools
+    const queues = {};
+    chList.forEach(c => queues[c] = rng.shuffle(poolByCh[c]));
+    const cursors = {};
+    chList.forEach(c => cursors[c] = 0);
+    let round = 0;
+    while (chosenGens.length < count) {
+      const c = chList[round % chList.length];
+      const q = queues[c];
+      chosenGens.push(q[cursors[c] % q.length]);
+      cursors[c]++;
+      round++;
+    }
+    // Sort by chapter ascending so exam flows naturally Ch1 -> Ch6
+    chosenGens.sort((a, b) => a.chapter - b.chapter);
+  }
+
+  return chosenGens.map(g => {
+    const inst = g.gen();
+    return {
+      chapter: g.chapter,
+      title: g.title,
+      code: inst.code,
+      answer: inst.answer,
+      explain: inst.explain
+    };
+  });
+}
+
+function normalizeAnswer(str) {
+  return String(str || "").trim().replace(/\s+/g, " ");
+}
+
+function isExactMatch(userStr, expectedStr) {
+  // Exact match preserving spaces between tokens while ignoring leading/trailing whitespace
+  const u = String(userStr || "").trim();
+  const e = String(expectedStr || "").trim();
+  return u === e;
+}
+
+/* ============================================================================
+   LOBBY INITIALIZATION & STATS
+============================================================================ */
+function initLobby() {
+  const chGrid = document.getElementById("chapterGrid");
+  chGrid.innerHTML = CHAPTERS.map(ch => `
+    <label class="ch-toggle ${config.chapters.has(ch.id) ? "active" : ""}" data-ch="${ch.id}">
+      <input type="checkbox" ${config.chapters.has(ch.id) ? "checked" : ""} onchange="toggleChapter(${ch.id}, this.checked)">
+      <div>
+        <strong>${ch.name}</strong>
+        <small>${ch.desc}</small>
+      </div>
+    </label>
+  `).join("");
+
+  bindPillGroup("countPills", v => config.count = Number(v));
+  bindPillGroup("modePills", v => config.mode = v);
+  bindPillGroup("timePills", v => config.minutes = Number(v));
+  renderStats();
+
+  // Keyboard shortcut: Enter in answer input
+  const inp = document.getElementById("answerInput");
+  inp.addEventListener("input", () => {
+    state.answers[state.idx] = inp.value;
+    renderPalette();
+    updateProgressText();
+  });
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (state.mode === "practice" && !state.checked[state.idx]) {
+        checkCurrentQuestion();
+      } else if (state.idx < state.questions.length - 1) {
+        goQuestion(state.idx + 1);
+      }
+    }
+  });
+
+  if (localStorage.getItem("ccpe_theme") === "dark") {
+    document.body.classList.add("dark");
+    document.getElementById("btnTheme").textContent = "Chế độ sáng";
+  }
+}
+
+function bindPillGroup(id, setter) {
+  const wrap = document.getElementById(id);
+  wrap.querySelectorAll(".pill-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      wrap.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      setter(btn.dataset.val);
+    });
+  });
+}
+
+function toggleChapter(id, checked) {
+  if (checked) config.chapters.add(id);
+  else config.chapters.delete(id);
+  document.querySelector(`.ch-toggle[data-ch="${id}"]`).classList.toggle("active", checked);
+}
+
+function selectAllChapters(on) {
+  CHAPTERS.forEach(c => {
+    if (on) config.chapters.add(c.id);
+    else config.chapters.delete(c.id);
+    const el = document.querySelector(`.ch-toggle[data-ch="${c.id}"]`);
+    el.classList.toggle("active", on);
+    el.querySelector("input").checked = on;
+  });
+}
+
+function loadStats() {
+  try {
+    return JSON.parse(localStorage.getItem(STATS_KEY)) || { sessions: 0, totalQ: 0, totalOk: 0, byCh: {} };
+  } catch { return { sessions: 0, totalQ: 0, totalOk: 0, byCh: {} }; }
+}
+
+function saveSessionStats(questions, answers) {
+  const st = loadStats();
+  st.sessions++;
+  questions.forEach((q, i) => {
+    const ok = isExactMatch(answers[i], q.answer);
+    st.totalQ++;
+    if (ok) st.totalOk++;
+    if (!st.byCh[q.chapter]) st.byCh[q.chapter] = { t: 0, ok: 0 };
+    st.byCh[q.chapter].t++;
+    if (ok) st.byCh[q.chapter].ok++;
+  });
+  localStorage.setItem(STATS_KEY, JSON.stringify(st));
+}
+
+function resetStats() {
+  if (!confirm("Xóa toàn bộ thống kê luyện tập đã lưu?")) return;
+  localStorage.removeItem(STATS_KEY);
+  renderStats();
+}
+
+function renderStats() {
+  const st = loadStats();
+  const sumEl = document.getElementById("statsSummary");
+  const barsEl = document.getElementById("statsBars");
+  if (!st.sessions) {
+    sumEl.textContent = "Chưa có bài làm nào. Hãy tạo một đề để bắt đầu luyện tập!";
+    barsEl.innerHTML = "";
+    return;
+  }
+  const pct = st.totalQ ? Math.round((st.totalOk / st.totalQ) * 100) : 0;
+  sumEl.innerHTML = `Đã hoàn thành <strong>${st.sessions}</strong> đề • Đúng <strong>${st.totalOk}/${st.totalQ}</strong> câu (<strong>${pct}%</strong>)`;
+  barsEl.innerHTML = CHAPTERS.map(ch => {
+    const d = st.byCh[ch.id] || { t: 0, ok: 0 };
+    const p = d.t ? Math.round((d.ok / d.t) * 100) : 0;
+    const color = !d.t ? "var(--border)" : (p >= 80 ? "var(--success)" : p >= 50 ? "var(--primary)" : "var(--danger)");
+    return `<div class="stat-row">
+      <span class="lbl">Ch. ${ch.id}</span>
+      <div class="stat-track"><div class="stat-fill" style="width:${p}%; background:${color};"></div></div>
+      <span class="stat-pct">${d.t ? `${d.ok}/${d.t} (${p}%)` : "—"}</span>
+    </div>`;
+  }).join("");
+}
+
+/* ============================================================================
+   LAUNCHING QUIZZES
+============================================================================ */
+function startQuickMidterm() {
+  selectAllChapters(true);
+  config.count = 20;
+  config.mode = "exam";
+  config.minutes = 75;
+  launchQuiz({
+    title: "Thi thử chuẩn Midterm (Đề tự sinh)",
+    sourceType: "generated",
+    mode: "exam",
+    minutes: 75,
+    questions: generateExamQuestions(new Set([1, 2, 3, 4, 5, 6]), 20)
+  });
+}
+
+function startPointerDrill() {
+  launchQuiz({
+    title: "Luyện chuyên sâu Chương 6 – Pointer",
+    sourceType: "generated",
+    mode: "practice",
+    minutes: 0,
+    questions: generateExamQuestions(new Set([6]), 10)
+  });
+}
+
+function startCustomQuiz() {
+  if (config.chapters.size === 0) {
+    alert("Vui lòng chọn ít nhất 1 chương!");
+    return;
+  }
+  const chNames = Array.from(config.chapters).sort((a,b)=>a-b).map(c => "Ch." + c).join(", ");
+  launchQuiz({
+    title: `Đề tự sinh (${config.count} câu • ${chNames})`,
+    sourceType: "generated",
+    mode: config.mode,
+    minutes: config.minutes,
+    questions: generateExamQuestions(config.chapters, config.count)
+  });
+}
+
+function startFixedExam(key) {
+  const fx = FIXED_EXAMS[key];
+  launchQuiz({
+    title: fx.title,
+    sourceType: "fixed",
+    fixedKey: key,
+    mode: config.mode,
+    minutes: config.minutes || (config.mode === "exam" ? 75 : 0),
+    questions: fx.questions.map(q => ({ ...q }))
+  });
+}
+
+function regenerateSameConfig() {
+  if (state.sourceType === "fixed" && state.fixedKey) {
+    startFixedExam(state.fixedKey);
+    return;
+  }
+  const chSet = new Set(state.questions.map(q => q.chapter));
+  if (chSet.size === 0) chSet.add(6);
+  launchQuiz({
+    title: state.title.replace(" (Làm lại câu sai)", ""),
+    sourceType: "generated",
+    mode: state.mode,
+    minutes: state.minutes,
+    questions: generateExamQuestions(chSet, state.questions.length)
+  });
+}
+
+function launchQuiz({ title, sourceType, fixedKey = null, mode, minutes, questions }) {
+  stopTimer();
+  state = {
+    active: true,
+    title,
+    sourceType,
+    fixedKey,
+    mode,
+    minutes,
+    questions,
+    answers: new Array(questions.length).fill(""),
+    checked: new Array(questions.length).fill(false),
+    flags: new Array(questions.length).fill(false),
+    idx: 0,
+    finished: false,
+    startedAt: Date.now(),
+    remainingSec: minutes * 60,
+    timerId: null,
+    reviewFilter: "all"
+  };
+
+  showView("viewQuiz");
+  document.getElementById("btnPrintTop").classList.remove("hidden");
+  document.getElementById("quizTitle").textContent = title;
+  document.getElementById("quizModeBadge").textContent =
+    mode === "practice" ? "Chế độ Học nhanh" : "Chế độ Thi thử";
+  document.getElementById("btnCheckOne").classList.toggle("hidden", mode === "exam");
+  document.getElementById("shortcutHint").textContent =
+    mode === "practice" ? "Mẹo: Nhấn Enter để kiểm tra / qua câu kế" : "Mẹo: Nhấn Enter để chuyển nhanh sang câu kế";
+
+  const timerEl = document.getElementById("timerDisplay");
+  if (minutes > 0) {
+    timerEl.classList.remove("hidden", "urgent");
+    updateTimerDisplay();
+    state.timerId = setInterval(() => {
+      state.remainingSec--;
+      updateTimerDisplay();
+      if (state.remainingSec <= 0) {
+        stopTimer();
+        alert("Hết giờ làm bài! Hệ thống sẽ tự động nộp và chấm điểm.");
+        finishQuiz(true);
+      }
+    }, 1000);
+  } else {
+    timerEl.classList.add("hidden");
+  }
+
+  renderQuestion();
+  renderPalette();
+  updateProgressText();
+}
+
+function stopTimer() {
+  if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById("timerDisplay");
+  const sec = Math.max(0, state.remainingSec);
+  const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+  const ss = String(sec % 60).padStart(2, "0");
+  el.textContent = `⏱ ${mm}:${ss}`;
+  el.classList.toggle("urgent", sec <= 300);
+}
+
+/* ============================================================================
+   QUIZ INTERACTION
+============================================================================ */
+function renderQuestion() {
+  const q = state.questions[state.idx];
+  document.getElementById("qNumBadge").textContent = `Câu ${state.idx + 1} / ${state.questions.length}`;
+  document.getElementById("qChBadge").textContent = q.chapter === 6 ? "Chương 6 – Pointer" : `Chương ${q.chapter}`;
+  document.getElementById("qTitleText").textContent = q.title;
+  document.getElementById("qCodeDisplay").innerHTML = highlightC(q.code);
+
+  const inp = document.getElementById("answerInput");
+  inp.value = state.answers[state.idx] || "";
+  inp.classList.remove("is-correct", "is-wrong");
+
+  const fb = document.getElementById("feedbackBox");
+  if (state.checked[state.idx]) {
+    const ok = isExactMatch(state.answers[state.idx], q.answer);
+    inp.classList.add(ok ? "is-correct" : "is-wrong");
+    fb.className = `feedback-box ${ok ? "ok" : "err"}`;
+    fb.innerHTML = `
+      <div class="feedback-head">
+        <span>${ok ? "✓ Chính xác!" : "✗ Chưa đúng!"}</span>
+        <span>Đáp án đúng: <code>${escapeHtml(q.answer)}</code></span>
+      </div>
+      <div>${q.explain}</div>
+    `;
+  } else {
+    fb.className = "feedback-box hidden";
+    fb.innerHTML = "";
+  }
+
+  const flagBtn = document.getElementById("btnFlag");
+  flagBtn.className = state.flags[state.idx] ? "btn btn-sm btn-warn" : "btn btn-sm";
+  flagBtn.textContent = state.flags[state.idx] ? "★ Đã đánh dấu" : "☆ Đánh dấu xem lại";
+
+  document.getElementById("btnPrev").disabled = state.idx === 0;
+  const nextBtn = document.getElementById("btnNext");
+  nextBtn.textContent = state.idx === state.questions.length - 1 ? "Nộp bài →" : "Câu tiếp →";
+
+  inp.focus();
+}
+
+function goQuestion(newIdx) {
+  if (newIdx < 0) return;
+  if (newIdx >= state.questions.length) {
+    finishQuiz();
+    return;
+  }
+  state.idx = newIdx;
+  renderQuestion();
+  renderPalette();
+}
+
+function checkCurrentQuestion() {
+  state.answers[state.idx] = document.getElementById("answerInput").value;
+  state.checked[state.idx] = true;
+  renderQuestion();
+  renderPalette();
+  updateProgressText();
+}
+
+function toggleFlag() {
+  state.flags[state.idx] = !state.flags[state.idx];
+  renderQuestion();
+  renderPalette();
+}
+
+function updateProgressText() {
+  const filled = state.answers.filter(a => a.trim() !== "").length;
+  document.getElementById("quizProgressText").textContent = `${filled} / ${state.questions.length} đã trả lời`;
+}
+
+function renderPalette() {
+  const grid = document.getElementById("paletteGrid");
+  grid.innerHTML = state.questions.map((q, i) => {
+    const cls = ["p-cell"];
+    if (i === state.idx) cls.push("current");
+    if (state.checked[i]) {
+      cls.push(isExactMatch(state.answers[i], q.answer) ? "graded-ok" : "graded-err");
+    } else if ((state.answers[i] || "").trim() !== "") {
+      cls.push("answered");
+    }
+    if (state.flags[i]) cls.push("flagged");
+    return `<button class="${cls.join(" ")}" onclick="goQuestion(${i})">${i + 1}</button>`;
+  }).join("");
+}
+
+function copyCurrentCode() {
+  const code = state.questions[state.idx].code;
+  navigator.clipboard?.writeText(code);
+  const btn = document.getElementById("btnCopyCode");
+  btn.textContent = "Đã copy!";
+  setTimeout(() => btn.textContent = "Copy code", 1200);
+}
+
+/* ============================================================================
+   GRADING & RESULTS
+============================================================================ */
+function finishQuiz(autoSubmit = false) {
+  const unanswered = state.answers.filter(a => a.trim() === "").length;
+  if (!autoSubmit && unanswered > 0) {
+    if (!confirm(`Còn ${unanswered} câu bạn chưa điền đáp án. Bạn vẫn muốn nộp bài?`)) return;
+  }
+  stopTimer();
+  state.finished = true;
+  state.checked = state.questions.map(() => true);
+
+  saveSessionStats(state.questions, state.answers);
+  renderStats();
+
+  const total = state.questions.length;
+  let correct = 0;
+  const byCh = {};
+  state.questions.forEach((q, i) => {
+    const ok = isExactMatch(state.answers[i], q.answer);
+    if (ok) correct++;
+    if (!byCh[q.chapter]) byCh[q.chapter] = { t: 0, ok: 0 };
+    byCh[q.chapter].t++;
+    if (ok) byCh[q.chapter].ok++;
+  });
+
+  const elapsedSec = Math.round((Date.now() - state.startedAt) / 1000);
+  const em = Math.floor(elapsedSec / 60), es = elapsedSec % 60;
+  const grade = ((correct / total) * 10).toFixed(1);
+
+  document.getElementById("resScoreBig").textContent = `${correct}/${total}`;
+  document.getElementById("resGradeSub").textContent = `${grade} / 10 điểm`;
+  const circle = document.getElementById("scoreCircle");
+  const color = correct / total >= 0.8 ? "var(--success)" : correct / total >= 0.5 ? "var(--primary)" : "var(--danger)";
+  circle.style.borderColor = color;
+  document.getElementById("resScoreBig").style.color = color;
+
+  document.getElementById("resHeading").textContent =
+    correct === total ? "Xuất sắc! Đúng tuyệt đối 100%!" :
+    correct / total >= 0.8 ? "Rất tốt! Bạn nắm vững kiến thức!" :
+    correct / total >= 0.5 ? "Khá ổn! Xem kỹ lại các câu sai bên dưới nhé." :
+    "Cần ôn thêm một chút! Hãy đọc kỹ giải thích từng câu nhé.";
+
+  document.getElementById("resSubtext").textContent =
+    `${state.title} • Thời gian làm bài: ${em} phút ${es} giây`;
+
+  document.getElementById("resChapterBars").innerHTML = Object.keys(byCh).sort((a,b)=>a-b).map(ch => {
+    const d = byCh[ch];
+    const p = Math.round((d.ok / d.t) * 100);
+    const barCol = p >= 80 ? "var(--success)" : p >= 50 ? "var(--primary)" : "var(--danger)";
+    return `<div class="stat-row">
+      <span class="lbl">Ch. ${ch}</span>
+      <div class="stat-track"><div class="stat-fill" style="width:${p}%; background:${barCol};"></div></div>
+      <span class="stat-pct">${d.ok}/${d.t} (${p}%)</span>
+    </div>`;
+  }).join("");
+
+  document.getElementById("btnRetryWrong").classList.toggle("hidden", correct === total);
+  state.reviewFilter = "all";
+  setReviewFilter("all");
+  showView("viewResults");
+}
+
+function setReviewFilter(f) {
+  state.reviewFilter = f;
+  document.getElementById("filterAll").classList.toggle("active", f === "all");
+  document.getElementById("filterWrong").classList.toggle("active", f === "wrong");
+
+  const list = document.getElementById("reviewList");
+  const cards = state.questions.map((q, i) => {
+    const ok = isExactMatch(state.answers[i], q.answer);
+    if (f === "wrong" && ok) return "";
+    const uVal = state.answers[i].trim() || "(bỏ trống)";
+    return `<div class="rev-card ${ok ? "ok" : "err"}">
+      <div class="rev-head">
+        <div>
+          <strong>Câu ${i + 1}. ${escapeHtml(q.title)}</strong>
+          <span class="q-ch-tag" style="margin-left:6px;">${q.chapter === 6 ? "Chương 6 – Pointer" : "Chương " + q.chapter}</span>
+        </div>
+        <strong style="color:${ok ? "var(--success)" : "var(--danger)"};">${ok ? "✓ Đúng" : "✗ Sai"}</strong>
+      </div>
+      <div class="rev-code">${highlightC(q.code)}</div>
+      <div class="rev-compare">
+        <span>Bạn nhập: <code class="${ok ? "ans-user-ok" : "ans-user-err"}">${escapeHtml(uVal)}</code></span>
+        <span>Đáp án đúng: <code class="ans-true">${escapeHtml(q.answer)}</code></span>
+      </div>
+      <div class="rev-exp"><strong>Giải thích:</strong> ${q.explain}</div>
+    </div>`;
+  }).join("");
+
+  list.innerHTML = cards || `<div class="card" style="text-align:center; color:var(--text-muted);">Không có câu sai nào!</div>`;
+}
+
+function retryWrongOnly() {
+  const wrongQs = state.questions.filter((q, i) => !isExactMatch(state.answers[i], q.answer));
+  if (!wrongQs.length) return;
+  launchQuiz({
+    title: `${state.title} (Làm lại câu sai)`,
+    sourceType: "retry",
+    mode: "practice",
+    minutes: 0,
+    questions: wrongQs.map(q => ({ ...q }))
+  });
+}
+
+/* ============================================================================
+   PRINT / EXPORT CURRENT EXAM TO PDF
+============================================================================ */
+function printCurrentExam() {
+  if (!state.questions.length) return;
+  const sheet = document.getElementById("printSheet");
+  const qHtml = state.questions.map((q, i) => `
+    <div class="p-q">
+      <div>
+        <div class="p-q-title">${i + 1}. ${escapeHtml(q.title)}</div>
+        <pre>${escapeHtml(q.code)}</pre>
+      </div>
+      <div class="p-out">Output <span class="dots"></span></div>
+    </div>
+  `).join("");
+
+  sheet.innerHTML = `
+    <div class="p-header-box">
+      <div class="p-h-left">
+        <div class="p-univ">HO CHI MINH CITY UNIVERSITY OF<br>TECHNOLOGY AND ENGINEERING<br>FACULTY OF ADVANCED EDUCATION</div>
+        <div class="p-stu">Student name: ...........................................<br>Student ID: ...............................................<br>Date: .........................................................</div>
+      </div>
+      <div class="p-h-right">
+        <div class="p-title">PRACTICE MIDTERM EXAMINATION<br>SEMESTER I &ndash; ACADEMIC YEAR 2025&ndash;2026</div>
+        <div>Course name: C/C++ Programming for Engineers<br>Course ID: CCPE130064E<br>Duration: ${state.minutes || 75} minutes (${state.questions.length} questions).<br>Write your answers directly in the spaces provided.</div>
+      </div>
+    </div>
+    <p class="p-instr">Write the exact output of each independent C11 program. Preserve spaces and punctuation between values. Ignore trailing whitespace. Assume all memory allocations succeed. No explanation is required.</p>
+    <div class="p-grid">${qHtml}</div>
+  `;
+  window.print();
+}
+
+/* ============================================================================
+   NAVIGATION & THEME
+============================================================================ */
+function showView(id) {
+  ["viewLobby", "viewQuiz", "viewResults"].forEach(v => {
+    document.getElementById(v).classList.toggle("hidden", v !== id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goHome() {
+  stopTimer();
+  document.getElementById("btnPrintTop").classList.add("hidden");
+  renderStats();
+  showView("viewLobby");
+}
+
+function toggleTheme() {
+  const isDark = document.body.classList.toggle("dark");
+  localStorage.setItem("ccpe_theme", isDark ? "dark" : "light");
+  document.getElementById("btnTheme").textContent = isDark ? "Chế độ sáng" : "Chế độ tối";
+}
+
+/* ============================================================================
+   AUTOMATED SELF-TEST HOOK (used by headless verification script)
+============================================================================ */
+window.__dumpAllGeneratorsForGccTest = function(samplesPerGen = 2) {
+  const cases = [];
+  GENERATORS.forEach(g => {
+    for (let s = 0; s < samplesPerGen; s++) {
+      const inst = g.gen();
+      cases.push({ id: `${g.id}_s${s}`, code: inst.code, expected: inst.answer });
+    }
+  });
+  return cases;
+};
+
+initLobby();
+</script>
+</body>
+</html>
